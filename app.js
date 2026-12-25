@@ -1,15 +1,23 @@
-// Express playground: your files are compiled in the browser and run in a Web Worker by a small Express implementation (express.js).
+// React playground: edit several files, press Run, the page is compiled in your browser (tx.js + acorn) and run with real React.
 const $ = id => document.getElementById(id), code = $('code'), out = $('out'), hlc = $('hlc');
-const CFG = {"title": "Express Playground", "key": "ex-project", "pending": "ex-pending", "exts": ["js", "json"], "newDefault": "routes/users.js", "zipName": "express-project.zip", "jsxInJs": false, "lang": {"js": {"kw": ["const", "let", "var", "function", "return", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "new", "this", "class", "extends", "async", "await", "try", "catch", "finally", "throw", "typeof", "instanceof", "of", "in", "import", "export", "from", "default", "null", "undefined", "true", "false", "require", "module", "exports"], "lib": ["express()", "express.json()", "express.urlencoded()", "express.Router()", "express.static()", "app.use()", "app.get()", "app.post()", "app.put()", "app.patch()", "app.delete()", "app.listen()", "app.set()", "router.get()", "router.post()", "require('express')", "require('path')", "require('fs')", "console.log()", "JSON.stringify()", "JSON.parse()", "fetch()", "setTimeout()", "Math.random()", "Object.entries()", "Array.from()", "Date.now()", "crypto.randomUUID()"], "mem": ["status()", "json()", "send()", "sendStatus()", "set()", "redirect()", "cookie()", "end()", "type()", "req.params", "req.query", "req.body", "req.headers", "req.method", "req.path", "req.get()", "res.locals", "map()", "filter()", "find()", "findIndex()", "push()", "splice()", "some()", "includes()", "join()", "then()"], "snip": {"get": "app.get(\"/$0\", (req, res) => {\n  res.json({});\n});", "post": "app.post(\"/$0\", (req, res) => {\n  res.status(201).json(req.body);\n});", "put": "app.put(\"/$0/:id\", (req, res) => {\n  res.json({});\n});", "delete": "app.delete(\"/$0/:id\", (req, res) => {\n  res.sendStatus(204);\n});", "mw": "app.use((req, res, next) => {\n  $0\n  next();\n});", "err": "app.use((err, req, res, next) => {\n  console.error(err);\n  res.status(500).json({ error: err.message });\n});", "router": "const router = express.Router();\n\n$0\n\nmodule.exports = router;", "listen": "app.listen(3000, () => {\n  console.log(\"Listening on port 3000\");\n});", "async": "app.get(\"/$0\", async (req, res) => {\n  res.json({});\n});", "for": "for (let i = 0; i < $0; i++) {\n  \n}", "if": "if ($0) {\n  \n}", "try": "try {\n  $0\n} catch (err) {\n  next(err);\n}", "log": "console.log($0);"}, "colon": false}, "jsx": {"kw": ["const", "let", "var", "function", "return", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "new", "this", "class", "extends", "async", "await", "try", "catch", "finally", "throw", "typeof", "instanceof", "of", "in", "import", "export", "from", "default", "null", "undefined", "true", "false", "require", "module", "exports"], "lib": ["express()", "express.json()", "express.urlencoded()", "express.Router()", "express.static()", "app.use()", "app.get()", "app.post()", "app.put()", "app.patch()", "app.delete()", "app.listen()", "app.set()", "router.get()", "router.post()", "require('express')", "require('path')", "require('fs')", "console.log()", "JSON.stringify()", "JSON.parse()", "fetch()", "setTimeout()", "Math.random()", "Object.entries()", "Array.from()", "Date.now()", "crypto.randomUUID()"], "mem": ["status()", "json()", "send()", "sendStatus()", "set()", "redirect()", "cookie()", "end()", "type()", "req.params", "req.query", "req.body", "req.headers", "req.method", "req.path", "req.get()", "res.locals", "map()", "filter()", "find()", "findIndex()", "push()", "splice()", "some()", "includes()", "join()", "then()"], "snip": {"get": "app.get(\"/$0\", (req, res) => {\n  res.json({});\n});", "post": "app.post(\"/$0\", (req, res) => {\n  res.status(201).json(req.body);\n});", "put": "app.put(\"/$0/:id\", (req, res) => {\n  res.json({});\n});", "delete": "app.delete(\"/$0/:id\", (req, res) => {\n  res.sendStatus(204);\n});", "mw": "app.use((req, res, next) => {\n  $0\n  next();\n});", "err": "app.use((err, req, res, next) => {\n  console.error(err);\n  res.status(500).json({ error: err.message });\n});", "router": "const router = express.Router();\n\n$0\n\nmodule.exports = router;", "listen": "app.listen(3000, () => {\n  console.log(\"Listening on port 3000\");\n});", "async": "app.get(\"/$0\", async (req, res) => {\n  res.json({});\n});", "for": "for (let i = 0; i < $0; i++) {\n  \n}", "if": "if ($0) {\n  \n}", "try": "try {\n  $0\n} catch (err) {\n  next(err);\n}", "log": "console.log($0);"}, "colon": false}, "json": {"kw": ["true", "false", "null"], "lib": [], "mem": [], "snip": {}, "colon": false}, "css": {"kw": ["display", "flex", "grid", "block", "inline", "none", "position", "absolute", "relative", "fixed", "sticky", "color", "background", "border", "margin", "padding", "width", "height", "max-width", "min-width", "font-size", "font-family", "font-weight", "line-height", "text-align", "text-decoration", "transition", "transform", "animation", "opacity", "overflow", "gap", "align-items", "justify-content", "flex-direction", "flex-wrap", "grid-template-columns", "box-shadow", "border-radius", "cursor", "content", "z-index", "top", "left", "right", "bottom", "center", "solid", "important", "var", "calc", "rgb", "rgba", "hsl"], "lib": ["@media", "@keyframes", ":root", ":hover", ":focus", ":nth-child()", ":not()", "::before", "::after", "linear-gradient()", "repeat()", "minmax()", "clamp()"], "mem": [], "snip": {"flex": "display: flex;\nalign-items: center;\njustify-content: center;\ngap: 8px;", "grid": "display: grid;\ngrid-template-columns: repeat(3, 1fr);\ngap: 12px;", "media": "@media (max-width: 600px) {\n  $0\n}", "rule": ".name {\n  $0\n}"}, "colon": false}}, "template": function(n, base, k){
+const CFG = {"title": "React Playground", "key": "rx-project", "pending": "rx-pending", "exts": ["tsx", "ts", "jsx", "js", "css", "json"], "newDefault": "Component.tsx", "zipName": "react-project.zip", "jsxInJs": true, "lang": {"tsx": {"kw": ["const", "let", "var", "function", "return", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "new", "this", "class", "extends", "constructor", "super", "async", "await", "try", "catch", "finally", "throw", "typeof", "instanceof", "of", "in", "import", "export", "from", "default", "null", "undefined", "true", "false"], "lib": ["useState()", "useEffect()", "useRef()", "useMemo()", "useCallback()", "useReducer()", "useContext()", "createContext()", "useId()", "useTransition()", "useDeferredValue()", "memo()", "createRoot()", "React.Fragment", "console.log()", "document.getElementById()", "setTimeout()", "setInterval()", "clearInterval()", "fetch()", "JSON.stringify()", "Math.random()", "Math.floor()", "Object.entries()", "Array.from()", "Promise.resolve()"], "mem": ["map()", "filter()", "reduce()", "find()", "some()", "every()", "includes()", "push()", "slice()", "join()", "split()", "trim()", "toFixed()", "toUpperCase()", "toLowerCase()", "then()", "length", "current", "target.value", "preventDefault()", "stopPropagation()"], "snip": {"rfc": "function $0() {\n  return (\n    <div></div>\n  );\n}", "comp": "export default function $0() {\n  return (\n    <div></div>\n  );\n}", "us": "const [$0, set] = useState();", "ue": "useEffect(() => {\n  $0\n  return () => {};\n}, []);", "ur": "const $0 = useRef(null);", "um": "const $0 = useMemo(() => {\n  return ;\n}, []);", "ucb": "const $0 = useCallback(() => {\n}, []);", "for": "for (let i = 0; i < $0; i++) {\n  \n}", "if": "if ($0) {\n  \n}", "map": "{$0.map(item => (\n  <li key={item.id}>{item.name}</li>\n))}", "imp": "import $0 from './';", "impr": "import { useState } from 'react';", "log": "console.log($0);", "try": "try {\n  $0\n} catch (err) {\n  console.error(err);\n}"}, "colon": false}, "ts": {"kw": ["const", "let", "var", "function", "return", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "new", "this", "class", "extends", "constructor", "super", "async", "await", "try", "catch", "finally", "throw", "typeof", "instanceof", "of", "in", "import", "export", "from", "default", "null", "undefined", "true", "false"], "lib": ["useState()", "useEffect()", "useRef()", "useMemo()", "useCallback()", "useReducer()", "useContext()", "createContext()", "useId()", "useTransition()", "useDeferredValue()", "memo()", "createRoot()", "React.Fragment", "console.log()", "document.getElementById()", "setTimeout()", "setInterval()", "clearInterval()", "fetch()", "JSON.stringify()", "Math.random()", "Math.floor()", "Object.entries()", "Array.from()", "Promise.resolve()"], "mem": ["map()", "filter()", "reduce()", "find()", "some()", "every()", "includes()", "push()", "slice()", "join()", "split()", "trim()", "toFixed()", "toUpperCase()", "toLowerCase()", "then()", "length", "current", "target.value", "preventDefault()", "stopPropagation()"], "snip": {"rfc": "function $0() {\n  return (\n    <div></div>\n  );\n}", "comp": "export default function $0() {\n  return (\n    <div></div>\n  );\n}", "us": "const [$0, set] = useState();", "ue": "useEffect(() => {\n  $0\n  return () => {};\n}, []);", "ur": "const $0 = useRef(null);", "um": "const $0 = useMemo(() => {\n  return ;\n}, []);", "ucb": "const $0 = useCallback(() => {\n}, []);", "for": "for (let i = 0; i < $0; i++) {\n  \n}", "if": "if ($0) {\n  \n}", "map": "{$0.map(item => (\n  <li key={item.id}>{item.name}</li>\n))}", "imp": "import $0 from './';", "impr": "import { useState } from 'react';", "log": "console.log($0);", "try": "try {\n  $0\n} catch (err) {\n  console.error(err);\n}"}, "colon": false}, "jsx": {"kw": ["const", "let", "var", "function", "return", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "new", "this", "class", "extends", "constructor", "super", "async", "await", "try", "catch", "finally", "throw", "typeof", "instanceof", "of", "in", "import", "export", "from", "default", "null", "undefined", "true", "false"], "lib": ["useState()", "useEffect()", "useRef()", "useMemo()", "useCallback()", "useReducer()", "useContext()", "createContext()", "useId()", "useTransition()", "useDeferredValue()", "memo()", "createRoot()", "React.Fragment", "console.log()", "document.getElementById()", "setTimeout()", "setInterval()", "clearInterval()", "fetch()", "JSON.stringify()", "Math.random()", "Math.floor()", "Object.entries()", "Array.from()", "Promise.resolve()"], "mem": ["map()", "filter()", "reduce()", "find()", "some()", "every()", "includes()", "push()", "slice()", "join()", "split()", "trim()", "toFixed()", "toUpperCase()", "toLowerCase()", "then()", "length", "current", "target.value", "preventDefault()", "stopPropagation()"], "snip": {"rfc": "function $0() {\n  return (\n    <div></div>\n  );\n}", "comp": "export default function $0() {\n  return (\n    <div></div>\n  );\n}", "us": "const [$0, set] = useState();", "ue": "useEffect(() => {\n  $0\n  return () => {};\n}, []);", "ur": "const $0 = useRef(null);", "um": "const $0 = useMemo(() => {\n  return ;\n}, []);", "ucb": "const $0 = useCallback(() => {\n}, []);", "for": "for (let i = 0; i < $0; i++) {\n  \n}", "if": "if ($0) {\n  \n}", "map": "{$0.map(item => (\n  <li key={item.id}>{item.name}</li>\n))}", "imp": "import $0 from './';", "impr": "import { useState } from 'react';", "log": "console.log($0);", "try": "try {\n  $0\n} catch (err) {\n  console.error(err);\n}"}, "colon": false}, "js": {"kw": ["const", "let", "var", "function", "return", "if", "else", "for", "while", "do", "switch", "case", "break", "continue", "new", "this", "class", "extends", "constructor", "super", "async", "await", "try", "catch", "finally", "throw", "typeof", "instanceof", "of", "in", "import", "export", "from", "default", "null", "undefined", "true", "false"], "lib": ["useState()", "useEffect()", "useRef()", "useMemo()", "useCallback()", "useReducer()", "useContext()", "createContext()", "useId()", "useTransition()", "useDeferredValue()", "memo()", "createRoot()", "React.Fragment", "console.log()", "document.getElementById()", "setTimeout()", "setInterval()", "clearInterval()", "fetch()", "JSON.stringify()", "Math.random()", "Math.floor()", "Object.entries()", "Array.from()", "Promise.resolve()"], "mem": ["map()", "filter()", "reduce()", "find()", "some()", "every()", "includes()", "push()", "slice()", "join()", "split()", "trim()", "toFixed()", "toUpperCase()", "toLowerCase()", "then()", "length", "current", "target.value", "preventDefault()", "stopPropagation()"], "snip": {"rfc": "function $0() {\n  return (\n    <div></div>\n  );\n}", "comp": "export default function $0() {\n  return (\n    <div></div>\n  );\n}", "us": "const [$0, set] = useState();", "ue": "useEffect(() => {\n  $0\n  return () => {};\n}, []);", "ur": "const $0 = useRef(null);", "um": "const $0 = useMemo(() => {\n  return ;\n}, []);", "ucb": "const $0 = useCallback(() => {\n}, []);", "for": "for (let i = 0; i < $0; i++) {\n  \n}", "if": "if ($0) {\n  \n}", "map": "{$0.map(item => (\n  <li key={item.id}>{item.name}</li>\n))}", "imp": "import $0 from './';", "impr": "import { useState } from 'react';", "log": "console.log($0);", "try": "try {\n  $0\n} catch (err) {\n  console.error(err);\n}"}, "colon": false}, "css": {"kw": ["display", "flex", "grid", "block", "inline", "none", "position", "absolute", "relative", "fixed", "sticky", "color", "background", "border", "margin", "padding", "width", "height", "max-width", "min-width", "font-size", "font-family", "font-weight", "line-height", "text-align", "text-decoration", "transition", "transform", "animation", "opacity", "overflow", "gap", "align-items", "justify-content", "flex-direction", "flex-wrap", "grid-template-columns", "box-shadow", "border-radius", "cursor", "content", "z-index", "top", "left", "right", "bottom", "center", "solid", "important", "var", "calc", "rgb", "rgba", "hsl"], "lib": ["@media", "@keyframes", ":root", ":hover", ":focus", ":nth-child()", ":not()", "::before", "::after", "linear-gradient()", "repeat()", "minmax()", "clamp()"], "mem": [], "snip": {"flex": "display: flex;\nalign-items: center;\njustify-content: center;\ngap: 8px;", "grid": "display: grid;\ngrid-template-columns: repeat(3, 1fr);\ngap: 12px;", "media": "@media (max-width: 600px) {\n  $0\n}", "rule": ".name {\n  $0\n}"}, "colon": false}, "json": {"kw": ["true", "false", "null"], "lib": [], "mem": [], "snip": {}, "colon": false}}, "template": function(n, base, k){
+    if(k === 'css') return '/* ' + n + ' */\n';
     if(k === 'json') return '{\n  \n}\n';
-    return 'const express = require("express");\nconst router = express.Router();\n\nrouter.get("/", (req, res) => {\n  res.json({ from: "' + n + '" });\n});\n\nmodule.exports = router;\n';
+    if(k === 'tsx'){ const name = base.replace(/[^A-Za-z0-9_$]/g, '') || 'Component'; const N = name[0].toUpperCase() + name.slice(1); return 'interface ' + N + 'Props {\n  title?: string;\n}\n\nexport default function ' + N + '({ title = "' + N + '" }: ' + N + 'Props) {\n  return <div>{title}</div>;\n}\n'; }
+    if(k === 'ts') return '// ' + n + '\nexport function hello(name: string): string {\n  return "hello " + name;\n}\n';
+    if(k === 'jsx'){ const name = base.replace(/[^A-Za-z0-9_$]/g, '') || 'Component'; const N = name[0].toUpperCase() + name.slice(1); return 'export default function ' + N + '() {\n  return (\n    <div>\n      <h2>' + N + '</h2>\n    </div>\n  );\n}\n'; }
+    return '// ' + n + '\nexport function hello() {\n  return "hello";\n}\n';
   }};
-const EX = [{"name": "Hello Express", "files": {"index.js": "const express = require('express');\nconst app = express();\n\napp.get('/', (req, res) => {\n  res.send('<h1>Hello from Express!</h1><p>Try /about, /hello/Ada and /search?q=cats</p>');\n});\n\napp.get('/about', (req, res) => {\n  res.json({ name: 'My first API', version: 1 });\n});\n\n// :name is a route parameter\napp.get('/hello/:name', (req, res) => {\n  res.send('Hello, ' + req.params.name + '!');\n});\n\n// query string: /search?q=cats\napp.get('/search', (req, res) => {\n  console.log('searching for', req.query.q);\n  res.json({ query: req.query.q, results: [] });\n});\n\napp.listen(3000, () => {\n  console.log('Server listening on http://localhost:3000');\n  console.log('Open the Request tab below and press Send.');\n});\n"}, "active": "index.js"}, {"name": "REST API: todos (2 files)", "files": {"index.js": "const express = require('express');\nconst todosRouter = require('./routes/todos');\n\nconst app = express();\napp.use(express.json());                 // parse JSON request bodies\n\napp.use((req, res, next) => {            // a tiny logger\n  console.log(req.method, req.url);\n  next();\n});\n\napp.use('/api/todos', todosRouter);\n\napp.get('/', (req, res) => res.send('Todo API. Try GET /api/todos'));\n\napp.use((req, res) => {                  // runs only if no route matched\n  res.status(404).json({ error: 'Not found: ' + req.method + ' ' + req.path });\n});\n\napp.listen(3000, () => console.log('Todo API on http://localhost:3000'));\n", "routes/todos.js": "const express = require('express');\nconst router = express.Router();\n\nlet nextId = 3;\nconst todos = [\n  { id: 1, title: 'Learn Express', done: true },\n  { id: 2, title: 'Build an API', done: false },\n];\n\nrouter.get('/', (req, res) => {\n  const { done } = req.query;            // /api/todos?done=true\n  const list = done === undefined ? todos : todos.filter(t => String(t.done) === done);\n  res.json(list);\n});\n\nrouter.get('/:id', (req, res) => {\n  const todo = todos.find(t => t.id === Number(req.params.id));\n  if (!todo) return res.status(404).json({ error: 'Todo not found' });\n  res.json(todo);\n});\n\nrouter.post('/', (req, res) => {\n  const title = req.body && req.body.title;\n  if (!title) return res.status(400).json({ error: 'title is required' });\n  const todo = { id: nextId++, title, done: false };\n  todos.push(todo);\n  res.status(201).json(todo);\n});\n\nrouter.patch('/:id', (req, res) => {\n  const todo = todos.find(t => t.id === Number(req.params.id));\n  if (!todo) return res.status(404).json({ error: 'Todo not found' });\n  Object.assign(todo, req.body);\n  res.json(todo);\n});\n\nrouter.delete('/:id', (req, res) => {\n  const i = todos.findIndex(t => t.id === Number(req.params.id));\n  if (i < 0) return res.status(404).json({ error: 'Todo not found' });\n  todos.splice(i, 1);\n  res.sendStatus(204);\n});\n\nmodule.exports = router;\n"}, "active": "index.js"}, {"name": "Middleware and errors", "files": {"index.js": "const express = require('express');\nconst app = express();\n\n// 1. application-level middleware: runs for every request, in order\napp.use((req, res, next) => {\n  req.startedAt = Date.now();\n  res.on('finish', () => console.log(req.method, req.originalUrl, res.statusCode, (Date.now() - req.startedAt) + 'ms'));\n  next();                                  // without next() the request would hang\n});\n\n// 2. middleware for a path only\nfunction requireKey(req, res, next) {\n  if (req.get('x-api-key') !== 'secret') {\n    return res.status(401).json({ error: 'Send the header  x-api-key: secret' });\n  }\n  next();\n}\napp.use('/admin', requireKey);\n\napp.get('/', (req, res) => res.send('Public page'));\napp.get('/admin', (req, res) => res.json({ secret: 42 }));\n\n// 3. errors: throw, or call next(err)\napp.get('/boom', () => {\n  throw new Error('Something exploded');\n});\napp.get('/async-boom', async () => {\n  await new Promise(r => setTimeout(r, 50));\n  throw new Error('Async failure');        // Express 5 passes rejected promises to the error handler\n});\napp.get('/teapot', (req, res, next) => {\n  const err = new Error('I am a teapot');\n  err.status = 418;\n  next(err);\n});\n\n// 4. error-handling middleware has FOUR parameters and goes last\napp.use((err, req, res, next) => {\n  console.error('Error handler caught:', err.message);\n  res.status(err.status || 500).json({ error: err.message });\n});\n\napp.listen(3000, () => console.log('Listening on http://localhost:3000'));\n"}, "active": "index.js"}, {"name": "Call your own API with fetch", "files": {"index.js": "const express = require('express');\nconst app = express();\napp.use(express.json());\n\nconst users = [{ id: 1, name: 'Ada' }, { id: 2, name: 'Alan' }];\n\napp.get('/users', (req, res) => res.json(users));\napp.post('/users', (req, res) => {\n  const user = { id: users.length + 1, name: req.body.name };\n  users.push(user);\n  res.status(201).json(user);\n});\n\napp.listen(3000, async () => {\n  console.log('Server is up. Now calling it with fetch()...');\n\n  // fetch to localhost reaches the app above (no real network involved)\n  let res = await fetch('http://localhost:3000/users');\n  console.log('GET /users ->', res.status, await res.json());\n\n  res = await fetch('http://localhost:3000/users', {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ name: 'Grace' }),\n  });\n  console.log('POST /users ->', res.status, await res.json());\n\n  res = await fetch('/users');            // a relative URL works too\n  console.table(await res.json());\n});\n"}, "active": "index.js"}, {"name": "Headers, cookies, redirects", "files": {"index.js": "const express = require('express');\nconst cookieParser = require('cookie-parser');\nconst app = express();\napp.use(cookieParser());\n\napp.get('/', (req, res) => {\n  const visits = Number(req.cookies.visits || 0) + 1;\n  res.cookie('visits', visits, { httpOnly: true });\n  res.set('X-Visit-Count', String(visits));\n  res.send('You have visited ' + visits + ' time(s). (cookies you send are read from the Cookie header)');\n});\n\napp.get('/old-page', (req, res) => res.redirect(301, '/new-page'));\napp.get('/new-page', (req, res) => res.type('text/plain').send('You are on the new page'));\n\napp.get('/whoami', (req, res) => {\n  res.json({ method: req.method, path: req.path, ip: req.ip, userAgent: req.get('user-agent') || null, headers: req.headers });\n});\n\napp.get('/status/:code', (req, res) => res.sendStatus(Number(req.params.code)));\n\napp.listen(3000, () => console.log('http://localhost:3000'));\n"}, "active": "index.js"}, {"name": "Debug me (find the bugs)", "files": {"index.js": "const express = require('express');\nconst app = express();\n\n// This server has bugs. Run it, open the Request tab, try the routes and read the console.\n// Fix them one by one.\n\nconst products = [{ id: 1, name: 'Pen' }, { id: 2, name: 'Book' }];\n\napp.get('/products/:id', (req, res) => {\n  const p = products.find(p => p.id === req.params.id);   // bug 1: params are strings\n  res.json({ name: p.name });                              // TypeError when p is undefined\n});\n\napp.post('/products', (req, res) => {\n  products.push({ id: products.length + 1, name: req.body.name });  // bug 2: no body parser\n  res.status(201).json(products);\n});\n\napp.get('/slow', (req, res) => {\n  setTimeout(() => console.log('done'), 100);              // bug 3: never responds\n});\n\napp.listen(3000, () => console.log('Listening on 3000'));\n"}, "active": "index.js"}];
-const cmd = $('cmd');
-let worker = null, alive = false, started = false, ports = [], routes = [], reqId = 0, pending = {};
-const isAlive = () => alive, NOT_RUNNING = 'The server is not running. Press Run first.';
-function evalInPage(c, id){ worker.postMessage({web: 1, eval: c, id: id}); }
-function setCmdState(){ cmd.placeholder = alive ? 'Type JavaScript and press Enter, e.g.  await fetch("/").then(r => r.text())' : 'Press Run first, then type JavaScript here'; }
+const EX = [{"name": "Counter (3 files)", "files": {"index.jsx": "import { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './style.css';\n\ncreateRoot(document.getElementById('root')).render(<App />);\n", "App.jsx": "import Counter from './Counter';\n\nexport default function App() {\n  return (\n    <div className=\"app\">\n      <h1>Hello, React!</h1>\n      <p>Edit the files in the tabs above, then press Run.</p>\n      <Counter start={0} />\n    </div>\n  );\n}\n", "Counter.jsx": "import { useState } from 'react';\n\nexport default function Counter({ start = 0 }) {\n  const [count, setCount] = useState(start);\n\n  return (\n    <div className=\"counter\">\n      <button onClick={() => setCount(count - 1)}>-</button>\n      <strong style={{ margin: '0 12px', fontSize: 24 }}>{count}</strong>\n      <button onClick={() => setCount(count + 1)}>+</button>\n    </div>\n  );\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n"}, "active": "App.jsx"}, {"name": "Todo list", "files": {"index.jsx": "import { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './style.css';\n\ncreateRoot(document.getElementById('root')).render(<App />);\n", "App.jsx": "import { useState } from 'react';\n\nexport default function App() {\n  const [todos, setTodos] = useState([\n    { id: 1, text: 'Learn JSX', done: true },\n    { id: 2, text: 'Learn state', done: false },\n  ]);\n  const [text, setText] = useState('');\n\n  function add(e) {\n    e.preventDefault();\n    if (!text.trim()) return;\n    setTodos([...todos, { id: Date.now(), text: text.trim(), done: false }]);\n    setText('');\n  }\n  const toggle = (id) => setTodos(todos.map(t => t.id === id ? { ...t, done: !t.done } : t));\n  const remove = (id) => setTodos(todos.filter(t => t.id !== id));\n  const left = todos.filter(t => !t.done).length;\n\n  return (\n    <div className=\"app\">\n      <h1>Todo ({left} left)</h1>\n      <form onSubmit={add}>\n        <input value={text} onChange={e => setText(e.target.value)} placeholder=\"What needs doing?\" />\n        {' '}<button>Add</button>\n      </form>\n      <ul>\n        {todos.map(t => (\n          <li key={t.id} className={t.done ? 'done' : ''}>\n            <span onClick={() => toggle(t.id)}>{t.text}</span>\n            <button className=\"x\" onClick={() => remove(t.id)}>x</button>\n          </li>\n        ))}\n      </ul>\n      {todos.length === 0 && <p>Nothing to do!</p>}\n    </div>\n  );\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\nul { list-style: none; padding: 0; }\nli { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eee; }\nli span { flex: 1; cursor: pointer; }\nli.done span { text-decoration: line-through; color: #9ca3af; }\n.x { background: #ef4444; padding: 2px 8px; }\n"}, "active": "App.jsx"}, {"name": "Effects: timer and ref", "files": {"index.jsx": "import { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './style.css';\n\ncreateRoot(document.getElementById('root')).render(<App />);\n", "App.jsx": "import Stopwatch from './Stopwatch';\n\nexport default function App() {\n  return (\n    <div className=\"app\">\n      <h1>Stopwatch</h1>\n      <Stopwatch />\n    </div>\n  );\n}\n", "Stopwatch.jsx": "import { useState, useEffect, useRef } from 'react';\n\nexport default function Stopwatch() {\n  const [running, setRunning] = useState(false);\n  const [ms, setMs] = useState(0);\n  const inputRef = useRef(null);\n\n  // runs after render whenever \"running\" changes; the returned function cleans up\n  useEffect(() => {\n    if (!running) return;\n    const id = setInterval(() => setMs(m => m + 100), 100);\n    console.log('timer started');\n    return () => { clearInterval(id); console.log('timer stopped'); };\n  }, [running]);\n\n  useEffect(() => { document.title = 'Elapsed: ' + (ms / 1000).toFixed(1) + 's'; }, [ms]);\n\n  return (\n    <div>\n      <div style={{ fontSize: 40, fontVariantNumeric: 'tabular-nums' }}>{(ms / 1000).toFixed(1)}s</div>\n      <button onClick={() => setRunning(!running)}>{running ? 'Pause' : 'Start'}</button>{' '}\n      <button onClick={() => { setRunning(false); setMs(0); inputRef.current.focus(); }}>Reset</button>\n      <p><input ref={inputRef} placeholder=\"focused after Reset\" /></p>\n    </div>\n  );\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n"}, "active": "Stopwatch.jsx"}, {"name": "Context + reducer (cart)", "files": {"index.jsx": "import { createRoot } from 'react-dom/client';\nimport App from './App';\nimport { CartProvider } from './CartContext';\nimport './style.css';\n\ncreateRoot(document.getElementById('root')).render(\n  <CartProvider>\n    <App />\n  </CartProvider>\n);\n", "CartContext.jsx": "import { createContext, useContext, useReducer } from 'react';\n\nconst CartContext = createContext(null);\n\nfunction reducer(state, action) {\n  switch (action.type) {\n    case 'add': {\n      const found = state.find(i => i.id === action.item.id);\n      if (found) return state.map(i => i.id === found.id ? { ...i, qty: i.qty + 1 } : i);\n      return [...state, { ...action.item, qty: 1 }];\n    }\n    case 'remove':\n      return state.filter(i => i.id !== action.id);\n    case 'clear':\n      return [];\n    default:\n      throw new Error('Unknown action: ' + action.type);\n  }\n}\n\nexport function CartProvider({ children }) {\n  const [items, dispatch] = useReducer(reducer, []);\n  return <CartContext.Provider value={{ items, dispatch }}>{children}</CartContext.Provider>;\n}\n\n// custom hook: any component can call useCart()\nexport function useCart() {\n  const ctx = useContext(CartContext);\n  if (!ctx) throw new Error('useCart must be used inside <CartProvider>');\n  return ctx;\n}\n", "App.jsx": "import { useCart } from './CartContext';\n\nconst PRODUCTS = [\n  { id: 1, name: 'Pen', price: 1.5 },\n  { id: 2, name: 'Notebook', price: 4 },\n  { id: 3, name: 'Backpack', price: 35 },\n];\n\nexport default function App() {\n  const { items, dispatch } = useCart();\n  const total = items.reduce((s, i) => s + i.price * i.qty, 0);\n  return (\n    <div className=\"app\">\n      <h1>Shop</h1>\n      {PRODUCTS.map(p => (\n        <div key={p.id} className=\"row\">\n          <span>{p.name} (${p.price.toFixed(2)})</span>\n          <button onClick={() => dispatch({ type: 'add', item: p })}>Add</button>\n        </div>\n      ))}\n      <h2>Cart</h2>\n      {items.length === 0 ? <p>Your cart is empty.</p> : items.map(i => (\n        <div key={i.id} className=\"row\">\n          <span>{i.name} x {i.qty}</span>\n          <button onClick={() => dispatch({ type: 'remove', id: i.id })}>Remove</button>\n        </div>\n      ))}\n      <p><strong>Total: ${total.toFixed(2)}</strong></p>\n      <button onClick={() => dispatch({ type: 'clear' })}>Clear</button>\n    </div>\n  );\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n.row { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }\n"}, "active": "CartContext.jsx"}, {"name": "Async data + error boundary", "files": {"index.jsx": "import { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './style.css';\n\ncreateRoot(document.getElementById('root')).render(<App />);\n", "api.js": "// A pretend server: resolves after a delay, sometimes fails.\nconst USERS = [\n  { id: 1, name: 'Ada Lovelace' },\n  { id: 2, name: 'Alan Turing' },\n  { id: 3, name: 'Grace Hopper' },\n];\n\nexport function fetchUsers(shouldFail = false) {\n  return new Promise((resolve, reject) => {\n    setTimeout(() => shouldFail ? reject(new Error('Server unavailable')) : resolve(USERS), 800);\n  });\n}\n", "useAsync.js": "import { useState, useEffect } from 'react';\n\n// custom hook: runs an async function and tracks loading / error / data\nexport default function useAsync(fn, deps) {\n  const [state, setState] = useState({ loading: true, error: null, data: null });\n  useEffect(() => {\n    let cancelled = false;\n    setState({ loading: true, error: null, data: null });\n    fn().then(\n      data => { if (!cancelled) setState({ loading: false, error: null, data }); },\n      error => { if (!cancelled) setState({ loading: false, error, data: null }); }\n    );\n    return () => { cancelled = true; };\n  }, deps);\n  return state;\n}\n", "ErrorBoundary.jsx": "import { Component } from 'react';\n\nexport default class ErrorBoundary extends Component {\n  state = { error: null };\n  static getDerivedStateFromError(error) { return { error }; }\n  componentDidCatch(error, info) { console.error('Caught by ErrorBoundary:', error.message); }\n  render() {\n    if (this.state.error) return <p style={{ color: 'crimson' }}>Something broke: {this.state.error.message}</p>;\n    return this.props.children;\n  }\n}\n", "App.jsx": "import { useState } from 'react';\nimport useAsync from './useAsync';\nimport { fetchUsers } from './api';\nimport ErrorBoundary from './ErrorBoundary';\n\nfunction Users({ fail }) {\n  const { loading, error, data } = useAsync(() => fetchUsers(fail), [fail]);\n  if (loading) return <p>Loading...</p>;\n  if (error) return <p style={{ color: 'crimson' }}>Error: {error.message}</p>;\n  return <ul>{data.map(u => <li key={u.id}>{u.name}</li>)}</ul>;\n}\n\nfunction Boom() {\n  throw new Error('This component always crashes');\n}\n\nexport default function App() {\n  const [fail, setFail] = useState(false);\n  const [boom, setBoom] = useState(false);\n  return (\n    <div className=\"app\">\n      <h1>Users</h1>\n      <label><input type=\"checkbox\" checked={fail} onChange={e => setFail(e.target.checked)} /> make the request fail</label>\n      <Users fail={fail} />\n      <button onClick={() => setBoom(true)}>Crash a component</button>\n      <ErrorBoundary>{boom && <Boom />}</ErrorBoundary>\n    </div>\n  );\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n"}, "active": "useAsync.js"}, {"name": "Debug me (warnings)", "files": {"index.jsx": "import { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './style.css';\n\ncreateRoot(document.getElementById('root')).render(<App />);\n", "App.jsx": "import { useState } from 'react';\n\n// This app has mistakes. Run it, then look at the console (close the preview).\n// Fix them one by one and run again.\nexport default function App() {\n  const [name, setName] = useState();          // 1. undefined start makes the input \"uncontrolled\" first\n  const fruits = ['apple', 'banana', 'cherry'];\n\n  return (\n    <div className=\"app\">\n      <h1>Hello {name}</h1>\n      <input value={name} onChange={e => setName(e.target.value)} />\n      <ul>\n        {fruits.map(f => <li>{f}</li>)}          {/* 2. missing key */}\n      </ul>\n      <button onClick={() => console.log(fruits[5].toUpperCase())}>Click me (TypeError)</button>\n    </div>\n  );\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n"}, "active": "App.jsx"}, {"name": "TypeScript: typed props", "files": {"index.tsx": "import { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './style.css';\n\ncreateRoot(document.getElementById('root')!).render(<App />);\n", "types.ts": "export type Level = 'info' | 'success' | 'danger';\n\nexport interface User {\n  id: number;\n  name: string;\n  role?: string;\n}\n", "Badge.tsx": "import type { Level } from './types';\n\ninterface BadgeProps {\n  level?: Level;\n  children: React.ReactNode;\n}\n\nconst colors: Record<Level, string> = { info: '#2563eb', success: '#16a34a', danger: '#dc2626' };\n\nexport default function Badge({ level = 'info', children }: BadgeProps) {\n  return <span style={{ background: colors[level], color: 'white', padding: '2px 8px', borderRadius: 999, fontSize: 12 }}>{children}</span>;\n}\n", "App.tsx": "import Badge from './Badge';\nimport type { User } from './types';\n\nconst users: User[] = [\n  { id: 1, name: 'Asha', role: 'admin' },\n  { id: 2, name: 'Ravi' },\n  { id: 3, name: 'Mei', role: 'editor' },\n];\n\nexport default function App() {\n  return (\n    <div className=\"app\">\n      <h1>TypeScript + React</h1>\n      <ul>\n        {users.map((u) => (\n          <li key={u.id}>\n            {u.name} <Badge level={u.role === 'admin' ? 'danger' : 'info'}>{u.role ?? 'guest'}</Badge>\n          </li>\n        ))}\n      </ul>\n      <p>Types are removed when the code runs.</p>\n    </div>\n  );\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n"}, "active": "Badge.tsx"}, {"name": "TypeScript: typed todo list", "files": {"index.tsx": "import { createRoot } from 'react-dom/client';\nimport App from './App';\nimport './style.css';\n\ncreateRoot(document.getElementById('root')!).render(<App />);\n", "store.ts": "export interface Todo {\n  id: number;\n  text: string;\n  done: boolean;\n}\n\nexport type Action =\n  | { type: 'add'; text: string }\n  | { type: 'toggle'; id: number }\n  | { type: 'clear' };\n\nexport function reducer(state: Todo[], action: Action): Todo[] {\n  switch (action.type) {\n    case 'add':\n      return [...state, { id: Date.now(), text: action.text, done: false }];\n    case 'toggle':\n      return state.map((t) => (t.id === action.id ? { ...t, done: !t.done } : t));\n    case 'clear':\n      return state.filter((t) => !t.done);\n  }\n}\n", "App.tsx": "import { useReducer, useState } from 'react';\nimport type { ChangeEvent, FormEvent } from 'react';\nimport { reducer } from './store';\nimport type { Todo } from './store';\n\nconst start: Todo[] = [{ id: 1, text: 'Learn TypeScript', done: false }];\n\nexport default function App() {\n  const [todos, dispatch] = useReducer(reducer, start);\n  const [text, setText] = useState<string>('');\n\n  const onChange = (e: ChangeEvent<HTMLInputElement>) => setText(e.target.value);\n  const onSubmit = (e: FormEvent) => {\n    e.preventDefault();\n    if (text.trim()) dispatch({ type: 'add', text: text.trim() });\n    setText('');\n  };\n\n  return (\n    <div className=\"app\">\n      <h1>Todos ({todos.filter((t) => !t.done).length} left)</h1>\n      <form onSubmit={onSubmit}>\n        <input value={text} onChange={onChange} placeholder=\"What needs doing?\" />\n        <button>Add</button>\n      </form>\n      <ul>\n        {todos.map((t) => (\n          <li key={t.id} onClick={() => dispatch({ type: 'toggle', id: t.id })} style={{ cursor: 'pointer', textDecoration: t.done ? 'line-through' : 'none' }}>\n            {t.text}\n          </li>\n        ))}\n      </ul>\n      <button onClick={() => dispatch({ type: 'clear' })}>Clear done</button>\n    </div>\n  );\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n"}, "active": "App.tsx"}, {"name": "TypeScript without React (DOM)", "files": {"main.ts": "import { Counter } from './counter';\n\nconst root = document.getElementById('root') as HTMLElement;\nroot.innerHTML = '<div class=\"app\"><h1>Plain TypeScript</h1><p id=\"n\"></p><button id=\"up\">+1</button></div>';\n\nconst counter = new Counter(0);\nconst out = root.querySelector<HTMLElement>('#n')!;\nconst render = () => { out.textContent = 'Count: ' + counter.value; };\n\nroot.querySelector('#up')!.addEventListener('click', () => { counter.inc(); render(); console.log('count', counter.value); });\nrender();\n", "counter.ts": "export class Counter {\n  constructor(private count: number = 0) {}\n  inc(by: number = 1): void { this.count += by; }\n  get value(): number { return this.count; }\n}\n", "style.css": "body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n"}, "active": "main.ts"}];
+const BOOT = "<script>(function(){ var grp=0,counts={},timers={}; function nm(o){try{var c=o.constructor;return c&&c.name||'Object'}catch(e){return 'Object'}} function ser(v,d,seen){ var t=typeof v; if(v===null)return{t:'null'}; if(t==='undefined')return{t:'undef'}; if(t==='string')return{t:'str',v:v.length>3000?v.slice(0,3000)+'\\u2026':v}; if(t==='number')return{t:'num',v:String(v)}; if(t==='bigint')return{t:'num',v:String(v)+'n'}; if(t==='boolean')return{t:'bool',v:String(v)}; if(t==='symbol')return{t:'sym',v:String(v)}; if(t==='function')return{t:'fn',v:v.name||'anonymous',src:String(v).slice(0,200)}; if(seen.indexOf(v)>=0)return{t:'circ'}; if(v instanceof Error)return{t:'err',v:String(v.stack||v).split('\\n').filter(function(l){return l.indexOf('blob:')<0}).join('\\n')}; if(typeof Node!=='undefined'&&v instanceof Node){var s=v.nodeName.toLowerCase();if(v.nodeType===1){s+=(v.id?'#'+v.id:'')+(typeof v.className==='string'&&v.className?'.'+v.className.trim().split(/\\s+/).join('.'):'')}return{t:'el',v:s}} if(v instanceof Date)return{t:'date',v:isNaN(v)?'Invalid Date':v.toISOString()}; if(v instanceof RegExp)return{t:'re',v:String(v)}; if(d>=4)return{t:'obj',cls:nm(v),props:[],more:true}; seen=seen.concat([v]); var r; if(Array.isArray(v)||(typeof v==='object'&&typeof v.length==='number'&&typeof v.item==='function')||ArrayBuffer.isView(v)){ var a=Array.prototype.slice.call(v,0,100); return{t:'arr',n:v.length,cls:nm(v),items:a.map(function(x){return ser(x,d+1,seen)})}; } if(v instanceof Map){var ps=[];var i=0;v.forEach(function(val,k){if(i++<100)ps.push([ser(k,d+1,seen),ser(val,d+1,seen)])});return{t:'map',n:v.size,items:ps}} if(v instanceof Set){var it=[];var j=0;v.forEach(function(x){if(j++<100)it.push(ser(x,d+1,seen))});return{t:'arr',n:v.size,cls:'Set',items:it}} if(v instanceof Promise)return{t:'obj',cls:'Promise',props:[],more:false}; var keys=[];try{keys=Object.keys(v)}catch(e){} var props=keys.slice(0,100).map(function(k){var x;try{x=v[k]}catch(e){x='[Getter error]'}return[k,ser(x,d+1,seen)]}); return{t:'obj',cls:nm(v),props:props,more:keys.length>100}; } function post(o){try{if(typeof WorkerGlobalScope!=='undefined'&&self instanceof WorkerGlobalScope)self.postMessage(o);else parent.postMessage(o,'*')}catch(e){}} function send(k,args,extra){ var o={web:1,k:k,a:[],g:grp,ts:Date.now()}; try{o.a=Array.prototype.map.call(args,function(x){return ser(x,0,[])})}catch(e){o.a=[{t:'str',v:'[unserializable]'}]} if(extra)for(var z in extra)o[z]=extra[z]; post(o); } var map={log:'log',info:'info',warn:'warn',error:'error',debug:'log',dir:'log'}; Object.keys(map).forEach(function(k){var orig=console[k];console[k]=function(){send(map[k],arguments);try{orig&&orig.apply(console,arguments)}catch(e){}}}); console.table=function(d){send('table',[d])}; console.clear=function(){send('clear',[])}; console.group=console.groupCollapsed=function(){send('group',arguments.length?arguments:['group']);grp++}; console.groupEnd=function(){grp=Math.max(0,grp-1)}; console.assert=function(c){if(!c){var r=Array.prototype.slice.call(arguments,1);send('error',['Assertion failed:'].concat(r.length?r:[]))}}; console.count=function(l){l=l===undefined?'default':String(l);counts[l]=(counts[l]||0)+1;send('log',[l+': '+counts[l]])}; console.countReset=function(l){counts[l===undefined?'default':String(l)]=0}; console.time=function(l){timers[l===undefined?'default':String(l)]=performance.now()}; console.timeEnd=console.timeLog=function(l){l=l===undefined?'default':String(l);if(timers[l]!==undefined)send('log',[l+': '+(performance.now()-timers[l]).toFixed(2)+' ms'])}; console.trace=function(){send('log',['console.trace\\n'+String(new Error().stack).split('\\n').slice(2).join('\\n')])}; self.addEventListener('error',function(e){ var t=e.target; if(t&&t!==window&&t.tagName){send('error',['Failed to load <'+t.tagName.toLowerCase()+'> '+(t.src||t.href||'')]);return} send('error',[e.error||e.message],{line:e.lineno,col:e.colno,file:e.filename}); },true); self.addEventListener('unhandledrejection',function(e){var r=e.reason;send('error',[r instanceof Error?r:'Uncaught (in promise) '+r])}); if(typeof document!=='undefined')document.addEventListener('keydown',function(e){if(e.key==='Escape')post({web:1,k:'close'})}); function done(id,k,v){post({web:1,k:k,id:id,a:[ser(v,0,[])]})} self.addEventListener('message',function(e){ var d=e.data;if(!d||!d.web||d.eval==null)return; var r; try{ if(/\\bawait\\b/.test(d.eval))r=(0,eval)('(async()=>{return ('+d.eval+'\\n)})()');else try{r=(0,eval)('('+d.eval+'\\n)')}catch(x){if(x instanceof SyntaxError)r=(0,eval)(d.eval);else throw x} if(r&&typeof r.then==='function'){done(d.id,'result',r);r.then(function(v){done(d.id,'result',v)},function(x){done(d.id,'resulterr',x)})} else done(d.id,'result',r); }catch(x){done(d.id,'resulterr',x)} }); })();</script>";
+const overlay = $('run-overlay'), cmd = $('cmd');
+let frame = $('frame');
+// each Run uses a fresh <iframe>, so a page that was hidden and reopened always lays out correctly
+function freshFrame(){ const f = document.createElement('iframe'); f.id = 'frame'; f.title = 'Preview'; f.setAttribute('sandbox', frame.getAttribute('sandbox')); frame.replaceWith(f); frame = f; }
+let alive = false;
+const isAlive = () => alive, NOT_RUNNING = 'Nothing is running. Press Run first.';
+function evalInPage(c, id){ frame.contentWindow.postMessage({web: 1, eval: c, id: id}, '*'); }
+function setCmdState(){ cmd.placeholder = alive ? 'Type JavaScript and press Enter (runs inside your app: try React.version or document.body.innerHTML)' : 'Press Run first, then type JavaScript here'; }
 let rows = [], seq = 0;
 function clearConsole(){ out.textContent = ''; rows = []; count(); }
 function count(){
@@ -151,7 +159,8 @@ function fmt(args){
 function where(d){
   if(d.line == null) return '';
   const f = d.file && d.file !== 'about:srcdoc' && !/^(blob|data|https?|file):/.test(d.file) ? d.file : '';
-  return f ? f + ':' + d.line : 'line ' + d.line;
+  const lm = f && window.LINEMAP && window.LINEMAP[f], ln = lm && lm[d.line - 1] ? lm[d.line - 1] : d.line;
+  return f ? f + ':' + ln : 'line ' + ln;
 }
 // d is a message from the running page / worker; returns true when handled
 function handleMsg(d){
@@ -188,9 +197,10 @@ $('lvl').onchange = $('flt').oninput = () => rows.forEach(applyFilter);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const span = (c, t) => `<span class="${c}">${esc(t)}</span>`;
 const JSKW = new Set('const let var function return if else for while do switch case break continue new this class extends constructor super async await try catch finally throw typeof instanceof of in import export from default delete void yield static get set'.split(' '));
+const TSKW = new Set('interface type enum namespace declare abstract readonly implements private public protected keyof infer is as satisfies override'.split(' '));
 const JSGLOBALS = new Set(['document','window','console','Math','JSON','Object','Array','Promise','String','Number','Date','Map','Set','React','ReactDOM','process','module','exports','require','Buffer','URL','fetch','Error']);
 const JSTOK = /(\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$))|("(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|`(?:\\[\s\S]|[^`\\])*`?)|(\b0[xX][0-9a-fA-F]+\b|\b\d+\.?\d*(?:[eE][+-]?\d+)?\b)|(<\/?[A-Za-z][\w.:-]*|\/?>)|([A-Za-z_$][\w$]*)|([\s\S])/g;
-function hlJS(src, jsx){
+function hlJS(src, jsx, ts){
   let h = '', m; JSTOK.lastIndex = 0;
   while((m = JSTOK.exec(src)) !== null){
     const t = m[0];
@@ -209,7 +219,9 @@ function hlJS(src, jsx){
       } else { h += esc(t[0]); JSTOK.lastIndex = m.index + 1; }
     }
     else if(m[5]){
-      if(JSKW.has(t)) h += span('k-ctl', t);
+      if(JSKW.has(t) || ts && TSKW.has(t)) h += span('k-ctl', t);
+      else if(ts && /^(string|number|boolean|any|unknown|never|void|object|symbol|bigint)$/.test(t)) h += span('k-type', t);
+      else if(ts && /^[A-Z]/.test(t) && /^\s*[<{=]|^\s*$/.test(src.slice(JSTOK.lastIndex, JSTOK.lastIndex + 2)) && /(?:interface|type|enum|:|<|as|extends|implements)\s*$/.test(src.slice(Math.max(0, m.index - 14), m.index))) h += span('k-type', t);
       else if(/^(true|false|null|undefined|NaN|Infinity)$/.test(t) || JSGLOBALS.has(t)) h += span('k-const', t);
       else if(/^\s*\(/.test(src.slice(JSTOK.lastIndex, JSTOK.lastIndex + 40))) h += span('k-fn', t);
       else h += esc(t);
@@ -239,8 +251,8 @@ function hlCSS(src){
 }
 
 const extOf = n => (/\.([A-Za-z0-9]+)$/.exec(n) || [])[1] ? /\.([A-Za-z0-9]+)$/.exec(n)[1].toLowerCase() : '';
-const kindOf = n => { const e = extOf(n); return e === 'css' ? 'css' : e === 'jsx' ? 'jsx' : e === 'json' ? 'json' : 'js'; };
-function highlight(src){ const k = kindOf(cur); return (k === 'css' ? hlCSS(src) : hlJS(src, k === 'jsx' || CFG.jsxInJs && k === 'js')) + '\n '; }
+const kindOf = n => { const e = extOf(n); return e === 'css' ? 'css' : e === 'jsx' ? 'jsx' : e === 'tsx' ? 'tsx' : e === 'ts' ? 'ts' : e === 'json' ? 'json' : 'js'; };
+function highlight(src){ const k = kindOf(cur); return (k === 'css' ? hlCSS(src) : hlJS(src, k === 'jsx' || k === 'tsx' || CFG.jsxInJs && k === 'js', k === 'ts' || k === 'tsx')) + '\n '; }
 
 // ---------- project state ----------
 const proj = {files: {}, order: []};
@@ -253,7 +265,7 @@ code.addEventListener('scroll', syncScroll);
 
 // auto-close JSX tags: typing ">" after <Name ...>
 code.addEventListener('input', e => {
-  if(e.data !== '>' || !(kindOf(cur) === 'jsx' || CFG.jsxInJs && kindOf(cur) === 'js')) return;
+  if(e.data !== '>' || !(/^tsx?$|^jsx$/.test(kindOf(cur)) && kindOf(cur) !== 'ts' || CFG.jsxInJs && kindOf(cur) === 'js')) return;
   const s = code.selectionStart, before = code.value.slice(0, s);
   const m = /<([A-Za-z][\w.]*)(?:\s[^<>]*?)?>$/.exec(before);
   if(!m || /\/>$/.test(before) || /=>$/.test(before)) return;
@@ -269,7 +281,7 @@ code.addEventListener('keydown', e => {
     const s = code.selectionStart, v = code.value, ls = v.lastIndexOf('\n', s - 1) + 1, line = v.slice(ls, s);
     let ind = /^[ \t]*/.exec(line)[0];
     const next = v.slice(s, s + 2);
-    const jsx = kindOf(cur) === 'jsx';
+    const jsx = kindOf(cur) === 'jsx' || kindOf(cur) === 'tsx';
     if(jsx && /<(?![\/!])[A-Za-z][^<>]*[^\/]>$/.test(line) && next === '</'){
       e.preventDefault(); code.setRangeText('\n' + ind + '  \n' + ind, s, code.selectionEnd, 'end'); code.selectionStart = code.selectionEnd = s + 1 + ind.length + 2; paint(); return;
     }
@@ -306,33 +318,94 @@ function setProject(files, active){
 function goto(file, line, col){
   if(file in proj.files){ show(file); code.focus(); const L = code.value.split('\n'); let p = 0; for(let i = 0; i < Math.min(line - 1, L.length - 1); i++) p += L[i].length + 1; p += Math.min(col ? col - 1 : 0, (L[line - 1] || '').length); code.setSelectionRange(p, p); const lh = parseFloat(getComputedStyle(code).lineHeight) || 20; code.scrollTop = Math.max(0, (line - 4) * lh); syncScroll(); }
 }
-const validName = n => /^[A-Za-z0-9_\-][A-Za-z0-9_\-.\/]*\.(?:js|json)$/i.test(n) && !/\.\.|\/\/|\/$/.test(n);
+const validName = n => /^[A-Za-z0-9_\-][A-Za-z0-9_\-.\/]*\.(?:tsx|ts|jsx|js|css|json)$/i.test(n) && !/\.\.|\/\/|\/$/.test(n);
 function template(n){
   const base = n.split('/').pop().replace(/\.[^.]+$/, ''), k = kindOf(n);
   return CFG.template(n, base, k);
 }
+
+function dlg(opt){
+  const ov = document.getElementById('dlg'), t = document.getElementById('dlg-t'), inp = document.getElementById('dlg-i'),
+        err = document.getElementById('dlg-e'), ok = document.getElementById('dlg-ok'), no = document.getElementById('dlg-no'), msg = document.getElementById('dlg-m');
+  t.textContent = opt.title; msg.textContent = opt.message || ''; msg.hidden = !opt.message;
+  inp.hidden = !opt.input; inp.value = opt.value || ''; err.textContent = ''; ok.textContent = opt.ok || 'OK'; ok.className = opt.danger ? 'danger' : 'pri';
+  no.hidden = !!opt.noCancel;
+  ov.classList.add('on');
+  const back = document.activeElement;
+  function close(){ ov.classList.remove('on'); ok.onclick = no.onclick = ov.onclick = null; document.removeEventListener('keydown', onKey, true); if(back && back.focus) back.focus({preventScroll:true}); }
+  function submit(){
+    const v = inp.value.trim();
+    if(opt.input){ const e = opt.check ? opt.check(v) : ''; if(e){ err.textContent = e; inp.focus(); return; } }
+    close(); if(opt.done) opt.done(v);
+  }
+  ok.onclick = submit; no.onclick = close;
+  ov.onclick = e => { if(e.target === ov) close(); };
+  function onKey(e){ if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(); } else if(e.key === 'Enter' && e.target !== no){ e.preventDefault(); e.stopPropagation(); submit(); } }
+  document.addEventListener('keydown', onKey, true);
+  setTimeout(() => {
+    if(opt.input){ inp.focus(); const dot = inp.value.lastIndexOf('.'), sl = inp.value.lastIndexOf('/') + 1; inp.setSelectionRange(opt.value ? sl : 0, opt.value && dot > sl ? dot : inp.value.length); } else ok.focus();
+  }, 30);
+}
+const NAME_HELP = 'Use letters, digits, - _ . and / in the name, and end it with ' + CFG.exts.map(x => '.' + x).join(', ') + '.';
+function nameError(n, old){
+  if(!n) return 'Type a file name.';
+  if(!validName(n)) return NAME_HELP;
+  if(n !== old && n in proj.files) return n + ' already exists.';
+  return '';
+}
+
 function newFile(){
-  const n = (prompt('New file name (for example ' + CFG.newDefault + '):', CFG.newDefault) || '').trim();
-  if(!n) return;
-  if(!validName(n)){ alert('Use letters, digits, - _ . and / in the name, and one of these endings: ' + CFG.exts.map(x => '.' + x).join(' ')); return; }
-  if(n in proj.files){ alert(n + ' already exists.'); show(n); return; }
-  proj.files[n] = template(n); proj.order.push(n); show(n); code.focus();
+  dlg({title:'New file', message:'Name the file. A folder is fine, for example src/utils.ts.', input:true, value:CFG.newDefault, ok:'Create', check:n => nameError(n),
+    done:n => { proj.files[n] = template(n); proj.order.push(n); show(n); code.focus(); }});
 }
 function renameFile(){
-  const o = cur, n = (prompt('Rename ' + o + ' to:', o) || '').trim();
-  if(!n || n === o) return;
-  if(!validName(n)){ alert('That is not a valid file name.'); return; }
-  if(n in proj.files){ alert(n + ' already exists.'); return; }
-  proj.files[o] = code.value;
-  const i = proj.order.indexOf(o); proj.order[i] = n; proj.files[n] = proj.files[o]; delete proj.files[o];
-  cur = n; show(n, true);
-  addRow && addRow('sys', [document.createTextNode('Renamed ' + o + ' to ' + n + '. Imports that use the old name are not updated automatically.')], {});
+  const o = cur;
+  dlg({title:'Rename file', message:'Imports and links to ' + o + ' in your other files are updated too.', input:true, value:o, ok:'Rename', check:n => n === o ? '' : nameError(n, o), done:n => { if(n !== o) doRename(o, n); }});
 }
 function deleteFile(){
-  if(proj.order.length < 2){ alert('A project needs at least one file.'); return; }
-  if(!confirm('Delete ' + cur + '?')) return;
-  const i = proj.order.indexOf(cur); proj.order.splice(i, 1); delete proj.files[cur];
-  const n = proj.order[Math.min(i, proj.order.length - 1)]; cur = ''; show(n, true);
+  if(proj.order.length < 2){ dlg({title:'Cannot delete', message:'A project needs at least one file.', ok:'OK', noCancel:true}); return; }
+  const f = cur;
+  dlg({title:'Delete file', message:'Delete ' + f + '? This cannot be undone.', ok:'Delete', danger:true, done:() => {
+    const i = proj.order.indexOf(f); proj.order.splice(i, 1); delete proj.files[f];
+    const n = proj.order[Math.min(i, proj.order.length - 1)]; cur = ''; show(n, true); }});
+}
+// ---- rename: rewrite relative imports ('./Card'), CSS imports and (HTML sites) href/src references
+const dirOf = p => p.split('/').slice(0, -1).join('/');
+function normPath(p){ const out = []; p.split('/').forEach(s => { if(!s || s === '.') return; if(s === '..') out.pop(); else out.push(s); }); return out.join('/'); }
+function relPath(fromDir, to){ const a = fromDir ? fromDir.split('/') : [], b = to.split('/'); while(a.length && b.length > 1 && a[0] === b[0]){ a.shift(); b.shift(); } return (a.length ? a.map(() => '..').join('/') + '/' : './') + b.join('/'); }
+function updateRefs(o, n){
+  let changed = 0;
+  const stripExt = p => p.replace(/\.[^./]+$/, ''), isIdx = p => /^index\.[^.]+$/.test(p.split('/').pop());
+  const reLit = /(['"`])(\.{1,2}\/[^'"`\n]*)\1/g;
+  proj.order.forEach(f => {
+    if(!/\.(?:[jt]sx?|mjs|css)$/i.test(f)) return;
+    const oldF = f === n ? o : f, oldDir = dirOf(oldF), newDir = dirOf(f);
+    proj.files[f] = proj.files[f].replace(reLit, (all, q, lit) => {
+      const p = normPath((oldDir ? oldDir + '/' : '') + lit);
+      let target = p, hit = false;
+      if(p === o){ target = n; hit = true; }
+      else if(stripExt(o) === p){ target = stripExt(n); hit = true; }
+      else if(isIdx(o) && dirOf(o) === p){ target = isIdx(n) ? dirOf(n) : stripExt(n); hit = true; }
+      if(!hit && oldDir === newDir) return all;
+      let r = target === '' ? '.' : relPath(newDir, target);
+      if(/\/$/.test(lit) && !/\/$/.test(r)) r += '/';
+      if(r === lit) return all;
+      if(hit) changed++;
+      return q + r + q;
+    });
+  });
+  if(CFG.htmlRefs){
+    const re = new RegExp('(?<![\\w.\\-])' + o.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') + '(?![\\w\\-])', 'g');
+    proj.order.forEach(f => { if(f === n || !/\.html?$/i.test(f)) return; proj.files[f] = proj.files[f].replace(re, () => { changed++; return n; }); });
+  }
+  return changed;
+}
+function doRename(o, n){
+  proj.files[o] = code.value;
+  const i = proj.order.indexOf(o); proj.order[i] = n; proj.files[n] = proj.files[o]; delete proj.files[o];
+  const changed = updateRefs(o, n);
+  cur = n; show(n, true);
+  addRow('sys', [document.createTextNode('Renamed ' + o + ' to ' + n + '. ' + (changed ? 'Updated ' + changed + ' reference' + (changed > 1 ? 's' : '') + ' in your files.' : 'Nothing else referred to it.'))], {});
 }
 $('newf').onclick = newFile; $('renf').onclick = renameFile; $('delf').onclick = deleteFile;
 
@@ -363,7 +436,7 @@ $('dl-all').onclick = () => { proj.files[cur] = code.value; download(CFG.zipName
 $('open').onchange = async e => {
   for(const f of e.target.files){
     const n = f.name;
-    if(!validName(n)){ alert('Cannot open ' + n + ': only ' + CFG.exts.map(x => '.' + x).join(' ') + ' files are supported.'); continue; }
+    if(!validName(n)){ addRow('warn', [document.createTextNode('Cannot open ' + n + ': only ' + CFG.exts.map(x => '.' + x).join(' ') + ' files are supported.')], {}); continue; }
     proj.files[cur] = code.value;
     if(!(n in proj.files)) proj.order.push(n);
     proj.files[n] = await f.text(); show(n, true);
@@ -371,30 +444,47 @@ $('open').onchange = async e => {
   e.target.value = '';
 };
 
+// ---------- TypeScript / JSX -> CommonJS-style code, with a line map back to your source ----------
+window.LINEMAP = {};
+function vlqDecode(s){ const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/', out = []; let v = 0, sh = 0; for(const ch of s){ const d = A.indexOf(ch); v += (d & 31) << sh; if(d & 32) sh += 5; else { out.push(v & 1 ? -(v >> 1) : v >> 1); v = sh = 0; } } return out; }
+function lineMapFrom(mapText){
+  const rows = JSON.parse(mapText).mappings.split(';'), out = []; let src = 0, last = 1;
+  for(const row of rows){ let first = null; if(row) for(const seg of row.split(',')){ const f = vlqDecode(seg); if(f.length >= 4){ src += f[2]; if(first === null) first = src + 1; } } if(first !== null) last = first; out.push(last); }
+  return out;
+}
+function compileSource(src, n){
+  const k = kindOf(n); let code = src, lines = null;
+  const jsx = k === 'jsx' || k === 'tsx' || (CFG.jsxInJs && k === 'js');
+  if(k === 'ts' || k === 'tsx'){
+    if(!window.__TS) throw {isTX: true, name: 'Error', message: 'The TypeScript compiler (ts.js) did not load. Keep ts.js next to index.html.', line: 1, column: 1};
+    const r = window.__TS.compile(src, n, k === 'tsx');
+    if(r.diags.length){ const d = r.diags[0]; throw {isTX: true, name: 'SyntaxError', message: d.message, line: d.line, column: d.column}; }
+    code = r.code; lines = lineMapFrom(r.map);
+  }
+  let out;
+  try { out = TX.transform(code, {file: n, jsx: jsx}).code; }
+  catch(e){ if(e && e.isTX && lines && e.line) e.line = lines[e.line - 1] || e.line; throw e; }
+  window.LINEMAP[n] = lines;
+  return out;
+}
 
-// ---------- start-up ----------
+
+// ---------- start-up: pending project from the docs, saved project, or the first example ----------
 for(const e of EX){ const o = document.createElement('option'); o.textContent = e.name; $('ex').appendChild(o); }
-$('ex').onchange = () => { const e = EX[$('ex').selectedIndex]; stopServer(); setProject(e.files, e.active); clearConsole(); setRoutes([]); showResponse(null); };
+$('ex').onchange = () => { const e = EX[$('ex').selectedIndex]; setProject(e.files, e.active); clearConsole(); };
 (function(){
   let start = null;
   try {
     const pend = sessionStorage.getItem(CFG.pending);
     if(pend){ sessionStorage.removeItem(CFG.pending); start = JSON.parse(pend); $('ex').selectedIndex = -1; }
-    else { const s = sessionStorage.getItem(CFG.key); if(s){ const o = JSON.parse(s); start = {files: o.order ? o.order.reduce((a, k) => (a[k] = o.files[k], a), {}) : o.files, active: o.cur}; } }
+    else { const s = sessionStorage.getItem(CFG.key); if(s){ const o = JSON.parse(s); start = {files: o.files, active: o.cur}; const keys = Object.keys(o.files); if(o.order) start.files = o.order.reduce((a, k) => (a[k] = o.files[k], a), {}); } }
   } catch(e){}
   if(!start || !start.files || !Object.keys(start.files).length) start = EX[0];
   setProject(start.files, start.active);
 })();
 
-// ---------- bottom pane: Console / Request tabs ----------
-function panel(p){
-  $('pcon').hidden = p !== 'con'; $('preq').hidden = p !== 'req'; $('conctl').hidden = p !== 'con';
-  $('tcon').setAttribute('aria-selected', String(p === 'con')); $('treq').setAttribute('aria-selected', String(p === 'req'));
-}
-$('tcon').onclick = () => panel('con'); $('treq').onclick = () => panel('req');
-
 // ---------- compile ----------
-function pickEntry(){ for(const n of ['index.js', 'server.js', 'app.js', 'main.js', 'src/index.js', 'src/server.js', 'src/app.js']) if(n in proj.files) return n; return proj.order.find(n => /\.m?js$/.test(n)); }
+function pickEntry(){ for(const n of ['index.tsx', 'index.jsx', 'index.ts', 'index.js', 'main.tsx', 'main.jsx', 'main.ts', 'main.js', 'src/index.tsx', 'src/index.jsx', 'src/index.js', 'src/main.tsx', 'src/main.jsx']) if(n in proj.files) return n; return proj.order.find(n => /\.[jt]sx?$/.test(n)); }
 function reportError(e, file, src){
   const line = e.line || 1, col = e.column || 1;
   addRow('error', [document.createTextNode((e.name || 'Error') + ': ' + e.message)], {text: e.message, src: file + ':' + line + ':' + col});
@@ -403,107 +493,93 @@ function reportError(e, file, src){
 }
 function compileAll(){
   proj.files[cur] = code.value;
-  const res = {code: {}, json: {}, raw: {}};
+  const res = {code: {}, json: {}, css: '', cssFiles: []};
   for(const n of proj.order){
     const src = proj.files[n], k = kindOf(n);
-    res.raw[n] = src;
-    if(k === 'json'){ try { JSON.parse(src); res.json[n] = src; } catch(e){ const m = /position (\d+)/.exec(e.message); let line = 1; if(m) line = src.slice(0, +m[1]).split('\n').length; reportError({name: 'SyntaxError', message: 'Invalid JSON: ' + e.message, line: line, column: 1}, n, src); return null; } }
+    if(k === 'css'){ res.css += '/* ' + n + ' */\n' + src + '\n'; res.cssFiles.push(n); }
+    else if(k === 'json'){ try { JSON.parse(src); res.json[n] = src; } catch(e){ const m = /position (\d+)/.exec(e.message); let line = 1; if(m) line = src.slice(0, +m[1]).split('\n').length; reportError({name: 'SyntaxError', message: 'Invalid JSON: ' + e.message, line: line, column: 1}, n, src); return null; } }
     else {
-      try { res.code[n] = TX.transform(src, {file: n, jsx: false}).code; }
+      try { res.code[n] = compileSource(src, n); }
       catch(e){ if(e.isTX){ reportError(e, n, src); return null; } throw e; }
     }
   }
   return res;
 }
-
-// ---------- worker ----------
-function stopServer(quiet){
-  if(worker){ worker.terminate(); worker = null; }
-  for(const k in pending) delete pending[k];
-  alive = false; started = false; ports = []; setCmdState(); updateStatus();
-}
-function updateStatus(){
-  const s = $('sstat');
-  if(!alive) s.textContent = 'Server: not running. Press Run.';
-  else if(!ports.length) s.textContent = started ? 'Server: running, but nothing is listening yet (call app.listen(port)).' : 'Server: starting...';
-  else s.textContent = 'Server: listening on ' + ports.map(p => 'http://localhost:' + p).join(', ');
-}
-function setRoutes(list){
-  routes = list; const box = $('rroutes'); box.textContent = '';
-  if(!list.length) return;
-  box.append(el('span', '', 'Routes (click to use): '));
-  const seen = {};
-  list.forEach(r => {
-    const k = r.method + ' ' + r.path; if(seen[k]) return; seen[k] = 1;
-    const b = el('button', 'small', k); b.title = 'Fill in the request';
-    b.onclick = () => { $('rm').value = ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'].includes(r.method) ? r.method : 'GET'; $('ru').value = r.path.replace(/:[A-Za-z_]\w*\??/g, '1').replace(/\*/g, 'x'); if(r.method !== 'GET' && r.method !== 'HEAD' && r.method !== 'DELETE') $('rh').open = true; $('rb').focus(); };
-    box.append(b);
-  });
-}
-function onWorker(d){
-  if(!d || !d.web) return;
-  switch(d.k){
-    case 'listening': if(!ports.includes(d.port)) ports.push(d.port); updateStatus(); return;
-    case 'closed': ports = ports.filter(p => p !== d.port); updateStatus(); return;
-    case 'routes': setRoutes(d.routes || []); return;
-    case 'started': started = true; updateStatus(); return;
-    case 'startfail': stopServer(); addRow('sys', [document.createTextNode('--- the server failed to start ---')], {}); return;
-    case 'exit': alive = false; ports = []; setCmdState(); updateStatus(); return;
-    case 'reqlog': addRow('sys', [document.createTextNode('\u2192 ' + d.method + ' ' + d.url + '   ' + d.status + ' ' + (STATUS_TEXT[d.status] || '') + '  ' + d.ms + ' ms')], {}); return;
-    case 'res': { const cb = pending[d.id]; if(cb){ delete pending[d.id]; cb(d); } return; }
+// This function's source is copied into the preview page: it is the tiny module loader that runs your compiled files.
+function __rxRuntime(D){
+  var CODE = D.code, JSONS = D.json, CSS = D.cssFiles, cache = {};
+  var BUILTIN = {'react': window.React, 'react-dom': window.ReactDOM, 'react-dom/client': window.ReactDOMClient, 'react/jsx-runtime': window.ReactJSX, 'react/jsx-dev-runtime': window.ReactJSX};
+  function interop(m){ return m && m.__esModule ? m : (m !== null && (typeof m === 'object' || typeof m === 'function') ? Object.assign(Object.create(null), {default: m}, m) : {default: m}); }
+  function norm(p){ var parts = []; p.split('/').forEach(function(s){ if(!s || s === '.') return; if(s === '..') parts.pop(); else parts.push(s); }); return parts.join('/'); }
+  function resolve(from, r){
+    var dir = from.split('/').slice(0, -1).join('/'), base = norm((dir ? dir + '/' : '') + r);
+    var c = [base, base + '.tsx', base + '.ts', base + '.jsx', base + '.js', base + '.json', base + '/index.tsx', base + '/index.ts', base + '/index.jsx', base + '/index.js'];
+    for(var i = 0; i < c.length; i++) if(c[i] in CODE || c[i] in JSONS || CSS.indexOf(c[i]) >= 0) return c[i];
+    return null;
   }
-  handleMsg(d);
+  function req(from, r){
+    if(r in BUILTIN) return BUILTIN[r];
+    if(r[0] === '.' || r[0] === '/'){
+      var f = resolve(from, r);
+      if(!f) throw new Error("Cannot find module '" + r + "' imported from " + from + ". Files: " + Object.keys(CODE).concat(Object.keys(JSONS), CSS).join(', '));
+      if(CSS.indexOf(f) >= 0) return {};
+      return load(f);
+    }
+    throw new Error("Cannot find module '" + r + "'. Only 'react', 'react-dom' and your own files can be imported here (there is no npm).");
+  }
+  function load(name){
+    if(cache[name]) return cache[name].exports;
+    var m = {exports: {}}; cache[name] = m;
+    if(name in JSONS){ m.exports = JSON.parse(JSONS[name]); return m.exports; }
+    var fn = (0, eval)('(function(exports, require, module, __filename, __dirname, __interop, __import){' + CODE[name] + '\n})\n//# sourceURL=' + name);
+    fn.call(m.exports, m.exports, function(r){ return req(name, r); }, m, name, '', interop, function(r){ return Promise.resolve().then(function(){ return req(name, r); }); });
+    return m.exports;
+  }
+  window.__require = function(n){ return req(D.entry, n.indexOf('.') === 0 ? n : n); };
+  window.addEventListener('error', function(e){
+    var b = document.getElementById('__rx_err');
+    if(!b){ b = document.createElement('div'); b.id = '__rx_err'; b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#7f1d1d;color:#fff;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px 12px;white-space:pre-wrap;max-height:40vh;overflow:auto;cursor:pointer'; b.title = 'Click to dismiss'; b.onclick = function(){ b.remove(); }; document.body.appendChild(b); }
+    b.textContent = 'Error: ' + e.message + '\n(close this preview to see the details in the console)';
+  });
+  
+  function report(err){
+    var file = '', line, col, st = String(err && err.stack || '');
+    outer: for(var ln of st.split('\n')) for(var k in CODE){ var i = ln.indexOf(k + ':'); if(i >= 0){ var m = /^(\d+):(\d+)/.exec(ln.slice(i + k.length + 1)); if(m){ file = k; line = +m[1]; col = +m[2]; break outer; } } }
+    window.dispatchEvent(new ErrorEvent('error', {message: err && err.message || String(err), error: err, filename: file || undefined, lineno: line, colno: col}));
+  }
+  try { load(D.entry); } catch(err){ report(err); }
 }
-const STATUS_TEXT = {200: 'OK', 201: 'Created', 204: 'No Content', 301: 'Moved Permanently', 302: 'Found', 304: 'Not Modified', 400: 'Bad Request', 401: 'Unauthorized', 403: 'Forbidden', 404: 'Not Found', 409: 'Conflict', 422: 'Unprocessable Entity', 500: 'Internal Server Error', 504: 'Gateway Timeout'};
+function buildDoc(c, entry){
+  const data = JSON.stringify({code: c.code, json: c.json, cssFiles: c.cssFiles, entry: entry}).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  const css = c.css.replace(/<\/style/gi, '<\\/style');
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + BOOT +
+    '<style>body{margin:0;font-family:system-ui,sans-serif}</style><style>\n' + css + '</style></head><body><div id="root"></div>' +
+    '<script>' + window.__REACT_SRC + '<\/script><script>(' + __rxRuntime.toString() + ')(' + data + ')<\/script></body></html>';
+}
+
+// ---------- run / close / stop ----------
 function run(){
   if(!$('keep').checked) clearConsole();
   const c = compileAll(); if(!c) return;
   const entry = pickEntry();
-  if(!entry){ addRow('error', [document.createTextNode('No entry file. Add index.js (or server.js) that creates an app and calls app.listen().')], {}); return; }
-  stopServer(); setRoutes([]);
+  if(!entry){ addRow('error', [document.createTextNode('No entry file. Add index.tsx (or index.jsx) that calls createRoot(...).render(<App />).')], {}); return; }
   addRow('sys', [document.createTextNode('--- run at ' + new Date().toLocaleTimeString() + ' (entry: ' + entry + ') ---')], {});
-  let url;
-  try {
-    const src = window.EXPRESS_BOOT + '\n(' + window.EXPRESS_RT.toString() + ')();';
-    url = URL.createObjectURL(new Blob([src], {type: 'text/javascript'}));
-    worker = new Worker(url);
-  } catch(e){ addRow('error', [document.createTextNode('Could not start a Web Worker: ' + e.message)], {}); return; }
-  worker.onmessage = e => onWorker(e.data);
-  worker.onerror = e => { e.preventDefault(); addRow('error', [document.createTextNode(e.message || 'Worker error')], {}); };
-  alive = true; setCmdState(); updateStatus();
-  worker.postMessage({web: 1, init: {code: c.code, json: c.json, raw: c.raw, entry: entry}});
+  freshFrame(); overlay.classList.add('on');
+  frame.srcdoc = buildDoc(c, entry);
+  alive = true; setCmdState();
+  frame.focus();
 }
+function closeRun(){ overlay.classList.remove('on'); try { code.focus({preventScroll: true}); } catch(e){} }     // the app keeps running so you can inspect it from the console
+function stopPage(){ frame.srcdoc = ''; alive = false; overlay.classList.remove('on'); setCmdState(); }
 $('run').onclick = run;
-$('stop').onclick = () => { if(alive) addRow('sys', [document.createTextNode('--- server stopped ---')], {}); stopServer(); };
+$('close-run').onclick = closeRun;
+$('stop').onclick = () => { if(alive) addRow('sys', [document.createTextNode('--- app stopped ---')], {}); stopPage(); };
 $('clear').onclick = clearConsole;
-
-// ---------- request panel ----------
-function showResponse(r){
-  const st = $('rstat'), hd = $('rhdrs'), bd = $('rbody');
-  if(!r){ st.textContent = 'No response yet. Press Send.'; hd.textContent = ''; bd.textContent = ''; bd.hidden = true; $('rhd').hidden = true; return; }
-  bd.hidden = false;
-  if(r.error){ st.innerHTML = ''; st.append(el('b', 's5', 'Request failed'), document.createTextNode(': ' + r.error)); hd.textContent = ''; bd.textContent = ''; bd.hidden = true; $('rhd').hidden = true; return; }
-  st.innerHTML = '';
-  st.append(el('b', 's' + String(r.status)[0], r.status + ' ' + (r.statusText || STATUS_TEXT[r.status] || '')), document.createTextNode('   ' + Math.round(r.ms * 10) / 10 + ' ms   ' + new TextEncoder().encode(r.body).length + ' bytes'));
-  $('rhd').hidden = false; $('rhd').querySelector('summary').textContent = 'Response headers (' + r.headers.length + ')';
-  hd.textContent = r.headers.map(h => h[0] + ': ' + h[1]).join('\n');
-  let body = r.body; const ct = (r.headers.find(h => h[0].toLowerCase() === 'content-type') || [, ''])[1];
-  if(/json/i.test(ct)){ try { body = JSON.stringify(JSON.parse(body), null, 2); } catch(e){} }
-  bd.textContent = body === '' ? '(empty body)' : body;
-}
-function send(){
-  if(!alive){ panel('con'); addRow('sys', [document.createTextNode(NOT_RUNNING)], {}); return; }
-  const method = $('rm').value; let url = $('ru').value.trim() || '/';
-  const headers = $('rhd2').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf(':'); return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim()] : null; }).filter(Boolean);
-  let body = method === 'GET' || method === 'HEAD' ? undefined : $('rb').value;
-  if(body === '') body = undefined;
-  if(body !== undefined && !headers.some(h => h[0].toLowerCase() === 'content-type')) headers.push(['Content-Type', /^\s*[\[{]/.test(body) ? 'application/json' : 'text/plain']);
-  if(!/^https?:\/\//i.test(url) && url[0] !== '/') url = '/' + url;
-  const id = ++reqId; $('rs').disabled = true; $('rstat').textContent = 'Sending...';
-  pending[id] = r => { $('rs').disabled = false; showResponse(r); };
-  worker.postMessage({web: 1, req: {id: id, method: method, url: url, headers: headers, body: body}});
-}
-$('rs').onclick = send;
-$('ru').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); send(); } });
-showResponse(null); updateStatus(); panel('con'); setCmdState();
-document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.ctrlKey && !alive) run(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && overlay.classList.contains('on')) closeRun(); });
+window.addEventListener('message', e => {
+  const d = e.data;
+  if(!d || !d.web || e.source !== frame.contentWindow) return;
+  if(d.k === 'close'){ closeRun(); return; }
+  handleMsg(d);
+});
+setCmdState();

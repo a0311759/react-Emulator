@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Express Playground Documentation</title>
+<title>React Playground Documentation</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script id="ep-theme">(function(){var r=document.documentElement,t=null;try{t=sessionStorage.getItem('ui-theme')}catch(e){}
@@ -10,500 +10,695 @@ b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark
 </head>
 <body class="doc">
 <header class="top">
-  <h1>Express Playground</h1>
+  <h1>React Playground</h1>
   <nav><a href="index.html">Playground</a><a href="documentation.html" aria-current="page">Documentation</a></nav>
   <button id="theme" title="Toggle dark / light theme" aria-label="Toggle theme">&#127769;</button>
   <a class="btn" href="index.html">Open the playground</a>
 </header>
 <main>
-<h2 id="overview">Learn Express in the playground</h2>
-<p>Express is the most popular web framework for Node.js: you describe which URLs your server answers and what it replies. This page has a guide to <a href="#platform">using this platform</a> and a tutorial in 4 parts. Every lesson is a complete project: press <b>Open in playground</b>, <b>Run</b>, then use the <b>Request</b> tab to talk to your server. Nothing is installed or uploaded: the server runs inside your browser.</p>
-<ul class="toc"><li><a href="#platform">Using this platform</a></li><li><a href="#basics">Routes and responses</a></li><li><a href="#middleware">Middleware, bodies and routers</a></li><li><a href="#rest">Building a REST API</a></li><li><a href="#tools">Testing and debugging</a></li><li><a href="#next">Where next</a></li></ul>
+<h2 id="overview">Learn React in the playground</h2>
+<p>React is a JavaScript library for building user interfaces out of small, reusable pieces called <em>components</em>. This page has a guide to <a href="#platform">using this platform</a> and a tutorial in 5 parts. Each lesson is a complete project: press <b>Open in playground</b>, then <b>Run</b>. Everything is compiled and run in your browser; nothing is uploaded.</p>
+<ul class="toc"><li><a href="#platform">Using this platform</a></li><li><a href="#jsx">JSX and components</a></li><li><a href="#state">State and events</a></li><li><a href="#hooks">Effects, refs and more hooks</a></li><li><a href="#project">Real projects</a></li><li><a href="#ts">TypeScript</a></li><li><a href="#next">Where next</a></li></ul>
 
 <h2 id="platform">Using this platform</h2>
-<p>The playground runs your server code inside a <b>Web Worker</b> using a small built-in implementation of Express 5 (routing, middleware, routers, JSON/form parsing, error handling, <code>req</code> and <code>res</code>). There are no real network connections: the <b>Request</b> tab and <code>fetch()</code> deliver requests straight to your app.</p>
+<p>The playground is a small multi-file code editor that runs <b>real React 19</b> in your browser. There is no server and no npm: only <code>react</code>, <code>react-dom</code> and your own files can be imported.</p>
 <h3 id="p-files">Files and tabs</h3>
 <ul>
-<li>Every file is a tab. <b>+ File</b> adds one: type a name like <code>routes/users.js</code> or <code>data.json</code> (folders are created from the path). Allowed endings: <code>.js</code> and <code>.json</code>. <b>Rename</b> and <b>Delete</b> act on the current tab (renaming does not rewrite <code>require</code> lines).</li>
-<li><b>Open file</b> loads files from your device. <b>Download file</b> saves the current tab; <b>Download project</b> saves everything as a .zip you can run with Node.js.</li>
+<li>Every file in the project is a tab. A new project starts with a working example (<code>index.jsx</code>, <code>App.jsx</code>, <code>Counter.jsx</code> and <code>style.css</code>).</li>
+<li><b>+ File</b> adds a file. Type a name such as <code>Button.jsx</code>, <code>hooks/useToggle.js</code>, <code>theme.css</code> or <code>data.json</code>. Allowed endings: <code>.tsx .ts .jsx .js .css .json</code>. A new <code>.jsx</code> file starts with a component skeleton.</li>
+<li><b>Rename</b> and <b>Delete</b> act on the file you are looking at. A name box opens over the page. Renaming a file also rewrites the <code>import</code> lines in your other files that point to it (including <code>'./Card'</code> without an ending).</li>
+<li>All files show as tabs; when there are many they wrap onto more rows, so nothing is hidden behind a scrollbar.</li>
+<li><b>Open file</b> loads files from your device into the project (several at once). <b>Download file</b> saves the current tab; <b>Download project</b> saves every file in one .zip.</li>
 </ul>
 <h3 id="p-entry">How a project runs</h3>
 <ul>
-<li>The entry file is the first of <code>index.js</code>, <code>server.js</code>, <code>app.js</code>, <code>main.js</code>. It creates the app and calls <code>app.listen(port)</code>.</li>
-<li>Split code with CommonJS (<code>require('./routes/users')</code>, <code>module.exports = router</code>) or ES modules (<code>import</code> / <code>export</code>); both work. <code>.json</code> files can be required as data. Top-level <code>await</code> is not supported (wrap code in an <code>async</code> function).</li>
-<li>Built-in modules: <code>express</code>, <code>http</code>, <code>path</code>, <code>fs</code> (a virtual disk that holds your project files; writes last until the next Run), <code>util</code>, <code>events</code>, <code>os</code>, <code>crypto</code> (randomUUID, randomBytes), <code>url</code>, <code>querystring</code>, <code>assert</code>, <code>timers/promises</code>, and small versions of <code>cors</code>, <code>morgan</code>, <code>cookie-parser</code>, <code>helmet</code>, <code>body-parser</code>, <code>uuid</code> and <code>dotenv</code>. Other npm packages are not available.</li>
+<li>The <b>entry file</b> is the first one found among <code>index.tsx</code>, <code>index.jsx</code>, <code>index.ts</code>, <code>index.js</code>, <code>main.tsx</code>, <code>main.jsx</code>, <code>main.ts</code>, <code>main.js</code>. It must create the root, like this:</li>
 </ul>
-<h3 id="p-run">Run, Stop and the Request tab</h3>
+<pre class="ex"><code>import { createRoot } from 'react-dom/client';
+import App from './App';
+
+createRoot(document.getElementById('root')).render(&lt;App /&gt;);</code></pre>
 <ul>
-<li><b>Run</b> (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) compiles every file and starts a fresh server. A syntax error stops the run and the console shows the file, line and column with a code excerpt; the editor jumps there.</li>
-<li><b>Stop</b> (in the console bar) ends the server. A server stuck in an endless loop can always be stopped this way.</li>
-<li>In the <b>Request</b> tab choose a method, type a path (<code>/users/1?x=2</code>) and press <b>Send</b> (or Enter in the path box). Open <b>Headers &amp; body</b> to add headers (one <code>Name: value</code> per line) and a request body; a body that starts with <code>{</code> or <code>[</code> is sent as JSON automatically.</li>
-<li>After the server starts, your routes appear as small buttons. Click one to fill in the method and path (<code>:id</code> becomes <code>1</code>).</li>
-<li>You see the status, time, size, response headers and body (JSON is pretty-printed). Every request is also logged in the console as <code>&rarr; GET /path 200 OK 3 ms</code>.</li>
+<li>Import your files with a relative path. The ending is optional: <code>'./App'</code> finds <code>App.jsx</code> or <code>App.js</code>. Folders work too: <code>'./hooks/useToggle'</code>.</li>
+<li>All <code>.css</code> files are added to the page automatically (the page already has a <code>&lt;div id="root"&gt;</code>). <code>import './style.css'</code> is accepted and does nothing extra. <code>.json</code> files can be imported as data.</li>
+<li>JSX works in <code>.jsx</code> and <code>.js</code> files. You do not need <code>import React</code> (the modern JSX transform is used).</li>
+</ul>
+<h3 id="p-run">Run and close</h3>
+<ul>
+<li>Press <b>Run</b> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>. The app opens fullscreen; the navigation bar is hidden and only a <b>Close</b> button remains. <kbd>Esc</kbd> also closes it.</li>
+<li>Closing only hides the app. It keeps running so you can inspect it from the console. <b>Stop</b> ends it, and <b>Run</b> starts a fresh copy.</li>
+<li>If your code has a syntax error, nothing runs. The console shows the file, line and column with a small code excerpt, and the editor jumps to that spot.</li>
 </ul>
 <h3 id="p-console">The console</h3>
 <ul>
-<li>It shows <code>console.log / info / warn / error / table / group / time / count / assert</code>, uncaught errors with <code>file.js:line</code>, and errors thrown inside routes with a stack trace. Objects and arrays open with a click; filter by level or text; <b>Keep</b> stops it clearing on each run.</li>
-<li>The <code>&gt;</code> prompt runs JavaScript inside the server. Try <code>await fetch('/').then(r =&gt; r.text())</code>, <code>app._router.stack.length</code> or <code>process.env</code>. <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> recall earlier commands.</li>
-<li>If a route never responds, after 8 seconds the request is answered with 504 and the console explains that <code>res.send()</code> or <code>next()</code> was probably forgotten.</li>
+<li>It shows <code>console.log / info / warn / error / table / group / time / count / assert</code>, uncaught errors with <code>File.jsx:line</code>, and React's own warnings (for example a missing <code>key</code> on list items).</li>
+<li>Objects and arrays open with a click. Filter by level or by text. <b>Keep</b> stops the console being cleared on each run.</li>
+<li>The <code>&gt;</code> prompt at the bottom runs JavaScript inside your app. Try <code>React.version</code>, <code>document.body.innerHTML</code> or <code>__require('./Counter')</code> to load one of your modules. <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> recall earlier commands.</li>
 </ul>
-<h3 id="p-limits">What is different from real Express</h3>
+<h3 id="p-editor">Editor features</h3>
 <ul>
-<li>It is a re-implementation, not the real package: no template engines (<code>res.render</code>), no sessions, no file upload, no streaming or WebSockets, no <code>Buffer</code>, and bodies are text. Path patterns support <code>:param</code>, <code>:param?</code>, <code>(regex)</code>, <code>*</code>, arrays and regular expressions.</li>
-<li>Like Express 5, <code>req.body</code> is <code>undefined</code> until a body parser (<code>express.json()</code>) runs, and a rejected promise in a route goes to your error handler.</li>
-<li><code>fetch()</code> to <code>localhost</code> or to a relative path reaches your app; <code>fetch()</code> to other sites is a real request and follows normal browser CORS rules.</li>
+<li>Line numbers, syntax colours for JSX, TypeScript and CSS, <b>Wrap</b> (<kbd>Alt</kbd>+<kbd>Z</kbd>), automatic closing of brackets and quotes, and a closing tag is added when you type the <code>&gt;</code> of an opening JSX tag.</li>
+<li>Suggestions appear as you type (<kbd>Enter</kbd>/<kbd>Tab</kbd> accept, <kbd>Esc</kbd> closes, <kbd>Ctrl</kbd>+<kbd>Space</kbd> opens). Snippets: <code>rfc</code> (component), <code>us</code> (useState), <code>ue</code> (useEffect), <code>map</code> (list).</li>
+</ul>
+<h3 id="p-limits">Limits worth knowing</h3>
+<ul>
+<li>TypeScript is <b>compiled, not type-checked</b>: types are removed, so a wrong type does not stop the app. Only syntax errors are reported. There is no npm, no <code>tsconfig</code> and no path aliases. No top-level <code>await</code>, and imports of images or fonts are not supported (use a <code>data:</code> URL or a web address).</li>
+<li>The app runs in a sandboxed frame: <code>localStorage</code> and cookies are blocked, and <code>fetch</code> only works for sites that allow cross-site requests (CORS).</li>
+<li>This is React's <b>development</b> build, so it is slower than production but prints helpful warnings. An infinite loop in your code freezes the tab; reload to recover (your project is restored from session storage).</li>
 </ul>
 
-<h2 id="basics">Part 1: Routes and responses</h2>
-<p>A <em>route</em> connects a method and a path (like <code>GET /users</code>) to a function that builds the reply.</p>
-<ul class="toc"><li><a href="#basics-1">Your first server</a></li><li><a href="#basics-2">Several routes and methods</a></li><li><a href="#basics-3">Route parameters and query strings</a></li><li><a href="#basics-4">Sending responses</a></li><li><a href="#basics-5">Reading the request</a></li></ul>
-<h3 id="basics-1">1. Your first server</h3>
-<p>Three lines create an app. <code>app.get(path, handler)</code> answers GET requests for that path. The handler receives <code>req</code> (the request) and <code>res</code> (the response); <code>res.send()</code> sends text or HTML. <code>app.listen(port)</code> starts the server. Press Run, then in the <b>Request</b> tab send <code>GET /</code>.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
-
-app.get(&#x27;/&#x27;, (req, res) =&gt; {
-  res.send(&#x27;Hello, World!&#x27;);
-});
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+<h2 id="jsx">Part 1: JSX and components</h2>
+<p>JSX is HTML-like syntax inside JavaScript. A <em>component</em> is a function that returns JSX.</p>
+<ul class="toc"><li><a href="#jsx-1">Your first component</a></li><li><a href="#jsx-2">JSX rules and expressions</a></li><li><a href="#jsx-3">Props: passing data to components</a></li><li><a href="#jsx-4">Conditional rendering</a></li><li><a href="#jsx-5">Lists and keys</a></li></ul>
+<h3 id="jsx-1">1. Your first component</h3>
+<p>A component is a JavaScript function whose name starts with a capital letter. It returns JSX describing what to show. <code>index.jsx</code> mounts it into the page.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>export default function App() {
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;h1&gt;Hello, React!&lt;/h1&gt;
+      &lt;p&gt;This is my first component.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\napp.get(&#x27;/&#x27;, (req, res) =&gt; {\n  res.send(&#x27;Hello, World!&#x27;);\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="basics-2">2. Several routes and methods</h3>
-<p>Each HTTP method has a function: <code>get</code> (read), <code>post</code> (create), <code>put</code> and <code>patch</code> (update), <code>delete</code> (remove). The same path can have different handlers per method. A request that matches no route gets the default <b>404</b> page. Use the route buttons in the Request tab to try each one.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;export default function App() {\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;h1&gt;Hello, React!&lt;/h1&gt;\n      &lt;p&gt;This is my first component.&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="jsx-2">2. JSX rules and expressions</h3>
+<p>Put JavaScript inside curly braces: <code>{name}</code>, <code>{1 + 2}</code>, <code>{user.name.toUpperCase()}</code>. Attributes use camelCase (<code>className</code>, <code>onClick</code>, <code>htmlFor</code>). A component returns one root element (use <code>&lt;&gt; &lt;/&gt;</code>, a fragment, to avoid an extra div). Styles are objects: <code>style={{ color: "red" }}</code>. Every tag must be closed, including <code>&lt;img /&gt;</code> and <code>&lt;br /&gt;</code>.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>export default function App() {
+  const name = &#x27;Ada&#x27;;
+  const year = new Date().getFullYear();
+  const link = &#x27;https://react.dev&#x27;;
 
-app.get(&#x27;/&#x27;, (req, res) =&gt; res.send(&#x27;Home&#x27;));
-app.get(&#x27;/about&#x27;, (req, res) =&gt; res.send(&#x27;About us&#x27;));
-app.post(&#x27;/contact&#x27;, (req, res) =&gt; res.status(201).send(&#x27;Message received&#x27;));
-app.put(&#x27;/settings&#x27;, (req, res) =&gt; res.send(&#x27;Settings replaced&#x27;));
-app.delete(&#x27;/account&#x27;, (req, res) =&gt; res.send(&#x27;Account deleted&#x27;));
-
-app.all(&#x27;/any&#x27;, (req, res) =&gt; res.send(&#x27;I answer every method: &#x27; + req.method));
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+  return (
+    &lt;&gt;
+      &lt;h1 className=&quot;title&quot; style={{ color: &#x27;rebeccapurple&#x27; }}&gt;Hello, {name.toUpperCase()}!&lt;/h1&gt;
+      &lt;p&gt;It is {year}. 2 + 3 = {2 + 3}.&lt;/p&gt;
+      &lt;a href={link} target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;react.dev&lt;/a&gt;
+      &lt;br /&gt;
+      &lt;label htmlFor=&quot;n&quot;&gt;Name: &lt;/label&gt;&lt;input id=&quot;n&quot; defaultValue={name} /&gt;
+      {/* a comment inside JSX */}
+    &lt;/&gt;
+  );
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\napp.get(&#x27;/&#x27;, (req, res) =&gt; res.send(&#x27;Home&#x27;));\napp.get(&#x27;/about&#x27;, (req, res) =&gt; res.send(&#x27;About us&#x27;));\napp.post(&#x27;/contact&#x27;, (req, res) =&gt; res.status(201).send(&#x27;Message received&#x27;));\napp.put(&#x27;/settings&#x27;, (req, res) =&gt; res.send(&#x27;Settings replaced&#x27;));\napp.delete(&#x27;/account&#x27;, (req, res) =&gt; res.send(&#x27;Account deleted&#x27;));\n\napp.all(&#x27;/any&#x27;, (req, res) =&gt; res.send(&#x27;I answer every method: &#x27; + req.method));\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="basics-3">3. Route parameters and query strings</h3>
-<p>A <code>:name</code> in the path captures that part of the URL into <code>req.params</code>. The part after <code>?</code> is parsed into <code>req.query</code>. Both are always strings: convert with <code>Number()</code>. Try <code>/users/42</code> and <code>/search?q=cats&amp;page=2</code>.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
-
-app.get(&#x27;/users/:id&#x27;, (req, res) =&gt; {
-  res.json({ id: Number(req.params.id), type: typeof req.params.id });
-});
-
-app.get(&#x27;/posts/:year/:month&#x27;, (req, res) =&gt; {
-  res.json(req.params);               // { year: &#x27;2026&#x27;, month: &#x27;12&#x27; }
-});
-
-app.get(&#x27;/search&#x27;, (req, res) =&gt; {
-  const { q = &#x27;&#x27;, page = &#x27;1&#x27; } = req.query;
-  res.json({ q, page: Number(page), all: req.query });
-});
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;export default function App() {\n  const name = &#x27;Ada&#x27;;\n  const year = new Date().getFullYear();\n  const link = &#x27;https://react.dev&#x27;;\n\n  return (\n    &lt;&gt;\n      &lt;h1 className=\&quot;title\&quot; style={{ color: &#x27;rebeccapurple&#x27; }}&gt;Hello, {name.toUpperCase()}!&lt;/h1&gt;\n      &lt;p&gt;It is {year}. 2 + 3 = {2 + 3}.&lt;/p&gt;\n      &lt;a href={link} target=\&quot;_blank\&quot; rel=\&quot;noopener\&quot;&gt;react.dev&lt;/a&gt;\n      &lt;br /&gt;\n      &lt;label htmlFor=\&quot;n\&quot;&gt;Name: &lt;/label&gt;&lt;input id=\&quot;n\&quot; defaultValue={name} /&gt;\n      {/* a comment inside JSX */}\n    &lt;/&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="jsx-3">3. Props: passing data to components</h3>
+<p>Props are the arguments of a component. Pass them like HTML attributes and read them from the first parameter (usually destructured). A component can also receive <code>children</code>, whatever you put between its tags. Props are read-only.</p>
+<p class="lbl">Card.jsx</p>
+<pre class="ex"><code>export default function Card({ title, price = 0, children }) {
+  return (
+    &lt;div className=&quot;card&quot;&gt;
+      &lt;h3&gt;{title}&lt;/h3&gt;
+      &lt;p&gt;${price.toFixed(2)}&lt;/p&gt;
+      {children}
+    &lt;/div&gt;
+  );
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\napp.get(&#x27;/users/:id&#x27;, (req, res) =&gt; {\n  res.json({ id: Number(req.params.id), type: typeof req.params.id });\n});\n\napp.get(&#x27;/posts/:year/:month&#x27;, (req, res) =&gt; {\n  res.json(req.params);               // { year: &#x27;2026&#x27;, month: &#x27;12&#x27; }\n});\n\napp.get(&#x27;/search&#x27;, (req, res) =&gt; {\n  const { q = &#x27;&#x27;, page = &#x27;1&#x27; } = req.query;\n  res.json({ q, page: Number(page), all: req.query });\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="basics-4">4. Sending responses</h3>
-<p><code>res.send()</code> sends text/HTML, <code>res.json()</code> sends JSON (and sets the Content-Type), <code>res.status(code)</code> sets the status (chainable), <code>res.sendStatus(code)</code> sends just the status text, <code>res.redirect(url)</code> redirects, and <code>res.set(name, value)</code> sets a header. Only one response may be sent per request.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import Card from &#x27;./Card&#x27;;
 
-app.get(&#x27;/text&#x27;, (req, res) =&gt; res.send(&#x27;plain text&#x27;));
-app.get(&#x27;/html&#x27;, (req, res) =&gt; res.send(&#x27;&lt;h1&gt;Big&lt;/h1&gt;&lt;p&gt;HTML&lt;/p&gt;&#x27;));
-app.get(&#x27;/json&#x27;, (req, res) =&gt; res.json({ ok: true, items: [1, 2, 3] }));
-app.get(&#x27;/created&#x27;, (req, res) =&gt; res.status(201).json({ id: 7 }));
-app.get(&#x27;/empty&#x27;, (req, res) =&gt; res.sendStatus(204));
-app.get(&#x27;/redirect&#x27;, (req, res) =&gt; res.redirect(&#x27;/json&#x27;));
-app.get(&#x27;/header&#x27;, (req, res) =&gt; {
-  res.set(&#x27;X-Custom&#x27;, &#x27;hello&#x27;);
-  res.type(&#x27;text/plain&#x27;).send(&#x27;look at the response headers&#x27;);
-});
-app.get(&#x27;/error&#x27;, (req, res) =&gt; res.status(500).json({ error: &#x27;Something went wrong&#x27; }));
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+export default function App() {
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;Card title=&quot;Pen&quot; price={1.5} /&gt;
+      &lt;Card title=&quot;Notebook&quot; price={4}&gt;
+        &lt;em&gt;Best seller&lt;/em&gt;
+      &lt;/Card&gt;
+      &lt;Card title=&quot;Free sticker&quot; /&gt;
+    &lt;/div&gt;
+  );
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\napp.get(&#x27;/text&#x27;, (req, res) =&gt; res.send(&#x27;plain text&#x27;));\napp.get(&#x27;/html&#x27;, (req, res) =&gt; res.send(&#x27;&lt;h1&gt;Big&lt;/h1&gt;&lt;p&gt;HTML&lt;/p&gt;&#x27;));\napp.get(&#x27;/json&#x27;, (req, res) =&gt; res.json({ ok: true, items: [1, 2, 3] }));\napp.get(&#x27;/created&#x27;, (req, res) =&gt; res.status(201).json({ id: 7 }));\napp.get(&#x27;/empty&#x27;, (req, res) =&gt; res.sendStatus(204));\napp.get(&#x27;/redirect&#x27;, (req, res) =&gt; res.redirect(&#x27;/json&#x27;));\napp.get(&#x27;/header&#x27;, (req, res) =&gt; {\n  res.set(&#x27;X-Custom&#x27;, &#x27;hello&#x27;);\n  res.type(&#x27;text/plain&#x27;).send(&#x27;look at the response headers&#x27;);\n});\napp.get(&#x27;/error&#x27;, (req, res) =&gt; res.status(500).json({ error: &#x27;Something went wrong&#x27; }));\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="basics-5">5. Reading the request</h3>
-<p><code>req</code> carries everything the client sent: <code>req.method</code>, <code>req.path</code>, <code>req.params</code>, <code>req.query</code>, <code>req.headers</code> (names in lower case), <code>req.get("Header-Name")</code> and <code>req.body</code> (see the next part). In the Request tab, open <b>Headers &amp; body</b> and add your own header to see it echoed.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;Card.jsx&quot;: &quot;export default function Card({ title, price = 0, children }) {\n  return (\n    &lt;div className=\&quot;card\&quot;&gt;\n      &lt;h3&gt;{title}&lt;/h3&gt;\n      &lt;p&gt;${price.toFixed(2)}&lt;/p&gt;\n      {children}\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;App.jsx&quot;: &quot;import Card from &#x27;./Card&#x27;;\n\nexport default function App() {\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;Card title=\&quot;Pen\&quot; price={1.5} /&gt;\n      &lt;Card title=\&quot;Notebook\&quot; price={4}&gt;\n        &lt;em&gt;Best seller&lt;/em&gt;\n      &lt;/Card&gt;\n      &lt;Card title=\&quot;Free sticker\&quot; /&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n.card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }\n.card h3, .card p { margin: 4px 0; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="jsx-4">4. Conditional rendering</h3>
+<p>Use <code>condition &amp;&amp; &lt;X /&gt;</code> to show something only when true, a ternary <code>a ? &lt;A /&gt; : &lt;B /&gt;</code> to choose, or an early <code>return</code> for a whole different output. <code>null</code>, <code>false</code> and <code>undefined</code> render nothing. Watch out for <code>0 &amp;&amp; ...</code>: it renders the 0.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
 
-app.get(&#x27;/echo&#x27;, (req, res) =&gt; {
-  res.json({
-    method: req.method,
-    path: req.path,
-    url: req.originalUrl,
-    query: req.query,
-    host: req.hostname,
-    accepts: req.get(&#x27;accept&#x27;),
-    custom: req.get(&#x27;x-demo&#x27;) || &#x27;(send an X-Demo header)&#x27;,
-    headers: req.headers,
-  });
+function Status({ online }) {
+  if (!online) return &lt;p&gt;Offline&lt;/p&gt;;       // early return
+  return &lt;p style={{ color: &#x27;green&#x27; }}&gt;Online&lt;/p&gt;;
+}
+
+export default function App() {
+  const [online, setOnline] = useState(true);
+  const [count, setCount] = useState(0);
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;Status online={online} /&gt;
+      &lt;button onClick={() =&gt; setOnline(!online)}&gt;{online ? &#x27;Go offline&#x27; : &#x27;Go online&#x27;}&lt;/button&gt;
+      &lt;p&gt;{count &gt; 0 &amp;&amp; &lt;span&gt;Count is {count}&lt;/span&gt;}&lt;/p&gt;
+      &lt;p&gt;{count &gt; 3 ? &#x27;Wow, a lot!&#x27; : &#x27;Keep clicking&#x27;}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Click&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState } from &#x27;react&#x27;;\n\nfunction Status({ online }) {\n  if (!online) return &lt;p&gt;Offline&lt;/p&gt;;       // early return\n  return &lt;p style={{ color: &#x27;green&#x27; }}&gt;Online&lt;/p&gt;;\n}\n\nexport default function App() {\n  const [online, setOnline] = useState(true);\n  const [count, setCount] = useState(0);\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;Status online={online} /&gt;\n      &lt;button onClick={() =&gt; setOnline(!online)}&gt;{online ? &#x27;Go offline&#x27; : &#x27;Go online&#x27;}&lt;/button&gt;\n      &lt;p&gt;{count &gt; 0 &amp;&amp; &lt;span&gt;Count is {count}&lt;/span&gt;}&lt;/p&gt;\n      &lt;p&gt;{count &gt; 3 ? &#x27;Wow, a lot!&#x27; : &#x27;Keep clicking&#x27;}&lt;/p&gt;\n      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;Click&lt;/button&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="jsx-5">5. Lists and keys</h3>
+<p>Turn an array into elements with <code>map</code>. Every item needs a <code>key</code> prop: a stable, unique value (an id, not the array index if the list can be reordered). Keys let React match items between renders. Remove the key in this example and look at the console: React warns you.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>const people = [
+  { id: 1, name: &#x27;Ada&#x27;, skills: [&#x27;math&#x27;, &#x27;code&#x27;] },
+  { id: 2, name: &#x27;Alan&#x27;, skills: [&#x27;logic&#x27;] },
+  { id: 3, name: &#x27;Grace&#x27;, skills: [] },
+];
+
+export default function App() {
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;h1&gt;People&lt;/h1&gt;
+      &lt;ul&gt;
+        {people.map(p =&gt; (
+          &lt;li key={p.id}&gt;
+            &lt;strong&gt;{p.name}&lt;/strong&gt;
+            {p.skills.length === 0 ? &#x27; (no skills yet)&#x27; : &#x27;: &#x27; + p.skills.join(&#x27;, &#x27;)}
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;const people = [\n  { id: 1, name: &#x27;Ada&#x27;, skills: [&#x27;math&#x27;, &#x27;code&#x27;] },\n  { id: 2, name: &#x27;Alan&#x27;, skills: [&#x27;logic&#x27;] },\n  { id: 3, name: &#x27;Grace&#x27;, skills: [] },\n];\n\nexport default function App() {\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;h1&gt;People&lt;/h1&gt;\n      &lt;ul&gt;\n        {people.map(p =&gt; (\n          &lt;li key={p.id}&gt;\n            &lt;strong&gt;{p.name}&lt;/strong&gt;\n            {p.skills.length === 0 ? &#x27; (no skills yet)&#x27; : &#x27;: &#x27; + p.skills.join(&#x27;, &#x27;)}\n          &lt;/li&gt;\n        ))}\n      &lt;/ul&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h2 id="state">Part 2: State and events</h2>
+<p>State is data that changes over time. When it changes, React re-renders the component.</p>
+<ul class="toc"><li><a href="#state-1">useState</a></li><li><a href="#state-2">Events</a></li><li><a href="#state-3">Forms: controlled inputs</a></li><li><a href="#state-4">State with objects and arrays</a></li><li><a href="#state-5">Lifting state up</a></li></ul>
+<h3 id="state-1">1. useState</h3>
+<p><code>const [value, setValue] = useState(initial)</code> gives you the current value and a function to change it. Calling the setter schedules a re-render. Never change state directly (<code>count++</code>); always call the setter. When the new value depends on the old one use the function form: <code>setCount(c =&gt; c + 1)</code>.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
+
+export default function App() {
+  const [count, setCount] = useState(0);
+  const [liked, setLiked] = useState(false);
+
+  function addThree() {
+    // three updates in one event, using the &quot;previous value&quot; form
+    setCount(c =&gt; c + 1);
+    setCount(c =&gt; c + 1);
+    setCount(c =&gt; c + 1);
+  }
+
+  console.log(&#x27;render, count =&#x27;, count);
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;p&gt;Count: &lt;strong&gt;{count}&lt;/strong&gt;&lt;/p&gt;
+      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;{&#x27; &#x27;}
+      &lt;button onClick={addThree}&gt;+3&lt;/button&gt;{&#x27; &#x27;}
+      &lt;button onClick={() =&gt; setCount(0)}&gt;Reset&lt;/button&gt;
+      &lt;p&gt;&lt;button onClick={() =&gt; setLiked(!liked)}&gt;{liked ? &#x27;\u2665 Liked&#x27; : &#x27;\u2661 Like&#x27;}&lt;/button&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState } from &#x27;react&#x27;;\n\nexport default function App() {\n  const [count, setCount] = useState(0);\n  const [liked, setLiked] = useState(false);\n\n  function addThree() {\n    // three updates in one event, using the \&quot;previous value\&quot; form\n    setCount(c =&gt; c + 1);\n    setCount(c =&gt; c + 1);\n    setCount(c =&gt; c + 1);\n  }\n\n  console.log(&#x27;render, count =&#x27;, count);\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;p&gt;Count: &lt;strong&gt;{count}&lt;/strong&gt;&lt;/p&gt;\n      &lt;button onClick={() =&gt; setCount(count + 1)}&gt;+1&lt;/button&gt;{&#x27; &#x27;}\n      &lt;button onClick={addThree}&gt;+3&lt;/button&gt;{&#x27; &#x27;}\n      &lt;button onClick={() =&gt; setCount(0)}&gt;Reset&lt;/button&gt;\n      &lt;p&gt;&lt;button onClick={() =&gt; setLiked(!liked)}&gt;{liked ? &#x27;\\u2665 Liked&#x27; : &#x27;\\u2661 Like&#x27;}&lt;/button&gt;&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="state-2">2. Events</h3>
+<p>Handlers are props like <code>onClick</code>, <code>onChange</code>, <code>onSubmit</code>, <code>onKeyDown</code>, <code>onMouseEnter</code>. Pass a function, do not call it: <code>onClick={handle}</code> or <code>onClick={() =&gt; handle(id)}</code>. The handler receives an event object; call <code>e.preventDefault()</code> to stop a form reloading the page.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
+
+export default function App() {
+  const [log, setLog] = useState([]);
+  const add = msg =&gt; setLog(l =&gt; [msg, ...l].slice(0, 5));
+
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;button onClick={() =&gt; add(&#x27;clicked&#x27;)}&gt;Click&lt;/button&gt;{&#x27; &#x27;}
+      &lt;button onDoubleClick={() =&gt; add(&#x27;double clicked&#x27;)}&gt;Double click&lt;/button&gt;
+      &lt;p onMouseEnter={() =&gt; add(&#x27;mouse entered&#x27;)} style={{ background: &#x27;#e0e7ff&#x27;, padding: 8 }}&gt;Hover this box&lt;/p&gt;
+      &lt;input placeholder=&quot;type and press Enter&quot; onKeyDown={e =&gt; { if (e.key === &#x27;Enter&#x27;) { add(&#x27;Enter: &#x27; + e.target.value); e.target.value = &#x27;&#x27;; } }} /&gt;
+      &lt;form onSubmit={e =&gt; { e.preventDefault(); add(&#x27;form submitted&#x27;); }}&gt;&lt;button&gt;Submit (no reload)&lt;/button&gt;&lt;/form&gt;
+      &lt;ul&gt;{log.map((m, i) =&gt; &lt;li key={i}&gt;{m}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState } from &#x27;react&#x27;;\n\nexport default function App() {\n  const [log, setLog] = useState([]);\n  const add = msg =&gt; setLog(l =&gt; [msg, ...l].slice(0, 5));\n\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;button onClick={() =&gt; add(&#x27;clicked&#x27;)}&gt;Click&lt;/button&gt;{&#x27; &#x27;}\n      &lt;button onDoubleClick={() =&gt; add(&#x27;double clicked&#x27;)}&gt;Double click&lt;/button&gt;\n      &lt;p onMouseEnter={() =&gt; add(&#x27;mouse entered&#x27;)} style={{ background: &#x27;#e0e7ff&#x27;, padding: 8 }}&gt;Hover this box&lt;/p&gt;\n      &lt;input placeholder=\&quot;type and press Enter\&quot; onKeyDown={e =&gt; { if (e.key === &#x27;Enter&#x27;) { add(&#x27;Enter: &#x27; + e.target.value); e.target.value = &#x27;&#x27;; } }} /&gt;\n      &lt;form onSubmit={e =&gt; { e.preventDefault(); add(&#x27;form submitted&#x27;); }}&gt;&lt;button&gt;Submit (no reload)&lt;/button&gt;&lt;/form&gt;\n      &lt;ul&gt;{log.map((m, i) =&gt; &lt;li key={i}&gt;{m}&lt;/li&gt;)}&lt;/ul&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="state-3">3. Forms: controlled inputs</h3>
+<p>A <em>controlled</em> input gets its <code>value</code> from state and updates that state in <code>onChange</code>. React is then the single source of truth, so you can validate, format or reset the field easily. Checkboxes use <code>checked</code>; select and textarea use <code>value</code>. One state object can hold the whole form.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
+
+export default function App() {
+  const [form, setForm] = useState({ name: &#x27;&#x27;, color: &#x27;red&#x27;, agree: false });
+  const [sent, setSent] = useState(null);
+
+  function change(e) {
+    const { name, value, type, checked } = e.target;
+    setForm({ ...form, [name]: type === &#x27;checkbox&#x27; ? checked : value });
+  }
+
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;form onSubmit={e =&gt; { e.preventDefault(); setSent(form); }}&gt;
+        &lt;p&gt;&lt;input name=&quot;name&quot; value={form.name} onChange={change} placeholder=&quot;Your name&quot; /&gt;&lt;/p&gt;
+        &lt;p&gt;
+          &lt;select name=&quot;color&quot; value={form.color} onChange={change}&gt;
+            &lt;option&gt;red&lt;/option&gt;&lt;option&gt;green&lt;/option&gt;&lt;option&gt;blue&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/p&gt;
+        &lt;p&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;agree&quot; checked={form.agree} onChange={change} /&gt; I agree&lt;/label&gt;&lt;/p&gt;
+        &lt;button disabled={!form.agree || !form.name}&gt;Send&lt;/button&gt;
+      &lt;/form&gt;
+      {sent &amp;&amp; &lt;pre&gt;{JSON.stringify(sent, null, 2)}&lt;/pre&gt;}
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState } from &#x27;react&#x27;;\n\nexport default function App() {\n  const [form, setForm] = useState({ name: &#x27;&#x27;, color: &#x27;red&#x27;, agree: false });\n  const [sent, setSent] = useState(null);\n\n  function change(e) {\n    const { name, value, type, checked } = e.target;\n    setForm({ ...form, [name]: type === &#x27;checkbox&#x27; ? checked : value });\n  }\n\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;form onSubmit={e =&gt; { e.preventDefault(); setSent(form); }}&gt;\n        &lt;p&gt;&lt;input name=\&quot;name\&quot; value={form.name} onChange={change} placeholder=\&quot;Your name\&quot; /&gt;&lt;/p&gt;\n        &lt;p&gt;\n          &lt;select name=\&quot;color\&quot; value={form.color} onChange={change}&gt;\n            &lt;option&gt;red&lt;/option&gt;&lt;option&gt;green&lt;/option&gt;&lt;option&gt;blue&lt;/option&gt;\n          &lt;/select&gt;\n        &lt;/p&gt;\n        &lt;p&gt;&lt;label&gt;&lt;input type=\&quot;checkbox\&quot; name=\&quot;agree\&quot; checked={form.agree} onChange={change} /&gt; I agree&lt;/label&gt;&lt;/p&gt;\n        &lt;button disabled={!form.agree || !form.name}&gt;Send&lt;/button&gt;\n      &lt;/form&gt;\n      {sent &amp;&amp; &lt;pre&gt;{JSON.stringify(sent, null, 2)}&lt;/pre&gt;}\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="state-4">4. State with objects and arrays</h3>
+<p>State must be replaced, not modified. Create a new array or object: <code>[...items, x]</code> to add, <code>items.filter(...)</code> to remove, <code>items.map(...)</code> to change one, <code>{ ...obj, key: value }</code> to update a field. This is how React knows something changed.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
+
+export default function App() {
+  const [items, setItems] = useState([{ id: 1, n: 1 }, { id: 2, n: 5 }]);
+  const [user, setUser] = useState({ name: &#x27;Ada&#x27;, address: { city: &#x27;London&#x27; } });
+
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;button onClick={() =&gt; setItems([...items, { id: Date.now(), n: 0 }])}&gt;Add item&lt;/button&gt;
+      &lt;ul&gt;
+        {items.map(it =&gt; (
+          &lt;li key={it.id}&gt;
+            {it.n}{&#x27; &#x27;}
+            &lt;button onClick={() =&gt; setItems(items.map(x =&gt; x.id === it.id ? { ...x, n: x.n + 1 } : x))}&gt;+1&lt;/button&gt;{&#x27; &#x27;}
+            &lt;button onClick={() =&gt; setItems(items.filter(x =&gt; x.id !== it.id))}&gt;remove&lt;/button&gt;
+          &lt;/li&gt;
+        ))}
+      &lt;/ul&gt;
+      &lt;p&gt;{user.name} lives in {user.address.city}&lt;/p&gt;
+      &lt;button onClick={() =&gt; setUser({ ...user, address: { ...user.address, city: &#x27;Paris&#x27; } })}&gt;Move to Paris&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState } from &#x27;react&#x27;;\n\nexport default function App() {\n  const [items, setItems] = useState([{ id: 1, n: 1 }, { id: 2, n: 5 }]);\n  const [user, setUser] = useState({ name: &#x27;Ada&#x27;, address: { city: &#x27;London&#x27; } });\n\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;button onClick={() =&gt; setItems([...items, { id: Date.now(), n: 0 }])}&gt;Add item&lt;/button&gt;\n      &lt;ul&gt;\n        {items.map(it =&gt; (\n          &lt;li key={it.id}&gt;\n            {it.n}{&#x27; &#x27;}\n            &lt;button onClick={() =&gt; setItems(items.map(x =&gt; x.id === it.id ? { ...x, n: x.n + 1 } : x))}&gt;+1&lt;/button&gt;{&#x27; &#x27;}\n            &lt;button onClick={() =&gt; setItems(items.filter(x =&gt; x.id !== it.id))}&gt;remove&lt;/button&gt;\n          &lt;/li&gt;\n        ))}\n      &lt;/ul&gt;\n      &lt;p&gt;{user.name} lives in {user.address.city}&lt;/p&gt;\n      &lt;button onClick={() =&gt; setUser({ ...user, address: { ...user.address, city: &#x27;Paris&#x27; } })}&gt;Move to Paris&lt;/button&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="state-5">5. Lifting state up</h3>
+<p>When two components need the same data, move the state to their closest common parent and pass the value and a setter down as props. The children stay simple and always agree with each other.</p>
+<p class="lbl">Temp.jsx</p>
+<pre class="ex"><code>export default function Temp({ label, value, onChange }) {
+  return (
+    &lt;p&gt;
+      &lt;label&gt;{label}: &lt;input type=&quot;number&quot; value={value} onChange={e =&gt; onChange(e.target.value)} /&gt;&lt;/label&gt;
+    &lt;/p&gt;
+  );
+}
+</code></pre>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
+import Temp from &#x27;./Temp&#x27;;
+
+export default function App() {
+  const [c, setC] = useState(20);          // the one source of truth
+  const f = Math.round((c * 9 / 5 + 32) * 10) / 10;
+
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;Temp label=&quot;Celsius&quot; value={c} onChange={v =&gt; setC(Number(v))} /&gt;
+      &lt;Temp label=&quot;Fahrenheit&quot; value={f} onChange={v =&gt; setC(Math.round(((v - 32) * 5 / 9) * 10) / 10)} /&gt;
+      &lt;p&gt;{c &gt;= 30 ? &#x27;Hot&#x27; : c &lt;= 5 ? &#x27;Cold&#x27; : &#x27;Comfortable&#x27;}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;Temp.jsx&quot;: &quot;export default function Temp({ label, value, onChange }) {\n  return (\n    &lt;p&gt;\n      &lt;label&gt;{label}: &lt;input type=\&quot;number\&quot; value={value} onChange={e =&gt; onChange(e.target.value)} /&gt;&lt;/label&gt;\n    &lt;/p&gt;\n  );\n}\n&quot;, &quot;App.jsx&quot;: &quot;import { useState } from &#x27;react&#x27;;\nimport Temp from &#x27;./Temp&#x27;;\n\nexport default function App() {\n  const [c, setC] = useState(20);          // the one source of truth\n  const f = Math.round((c * 9 / 5 + 32) * 10) / 10;\n\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;Temp label=\&quot;Celsius\&quot; value={c} onChange={v =&gt; setC(Number(v))} /&gt;\n      &lt;Temp label=\&quot;Fahrenheit\&quot; value={f} onChange={v =&gt; setC(Math.round(((v - 32) * 5 / 9) * 10) / 10)} /&gt;\n      &lt;p&gt;{c &gt;= 30 ? &#x27;Hot&#x27; : c &lt;= 5 ? &#x27;Cold&#x27; : &#x27;Comfortable&#x27;}&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h2 id="hooks">Part 3: Effects, refs and more hooks</h2>
+<p>Hooks are functions that start with <code>use</code>. Call them at the top level of a component, never inside conditions or loops.</p>
+<ul class="toc"><li><a href="#hooks-1">useEffect</a></li><li><a href="#hooks-2">useRef</a></li><li><a href="#hooks-3">useMemo and useCallback</a></li><li><a href="#hooks-4">useReducer</a></li><li><a href="#hooks-5">Context: sharing data without props</a></li><li><a href="#hooks-6">Custom hooks</a></li></ul>
+<h3 id="hooks-1">1. useEffect</h3>
+<p>An effect runs <em>after</em> React has put the component on the screen. Use it for things outside React: timers, subscriptions, the document title, loading data. The array at the end is the dependency list: <code>[]</code> means once after the first render, <code>[x]</code> means again whenever x changes. Return a function to clean up (it runs before the next effect and when the component is removed).</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState, useEffect } from &#x27;react&#x27;;
+
+function Clock() {
+  const [now, setNow] = useState(new Date());
+  useEffect(() =&gt; {
+    const id = setInterval(() =&gt; setNow(new Date()), 1000);
+    console.log(&#x27;Clock mounted&#x27;);
+    return () =&gt; { clearInterval(id); console.log(&#x27;Clock removed&#x27;); };
+  }, []);
+  return &lt;p&gt;{now.toLocaleTimeString()}&lt;/p&gt;;
+}
+
+export default function App() {
+  const [show, setShow] = useState(true);
+  const [name, setName] = useState(&#x27;&#x27;);
+  useEffect(() =&gt; { document.title = name ? &#x27;Hi &#x27; + name : &#x27;React&#x27;; }, [name]);
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;button onClick={() =&gt; setShow(!show)}&gt;{show ? &#x27;Hide&#x27; : &#x27;Show&#x27;} clock&lt;/button&gt;
+      {show &amp;&amp; &lt;Clock /&gt;}
+      &lt;p&gt;&lt;input value={name} onChange={e =&gt; setName(e.target.value)} placeholder=&quot;sets document.title&quot; /&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState, useEffect } from &#x27;react&#x27;;\n\nfunction Clock() {\n  const [now, setNow] = useState(new Date());\n  useEffect(() =&gt; {\n    const id = setInterval(() =&gt; setNow(new Date()), 1000);\n    console.log(&#x27;Clock mounted&#x27;);\n    return () =&gt; { clearInterval(id); console.log(&#x27;Clock removed&#x27;); };\n  }, []);\n  return &lt;p&gt;{now.toLocaleTimeString()}&lt;/p&gt;;\n}\n\nexport default function App() {\n  const [show, setShow] = useState(true);\n  const [name, setName] = useState(&#x27;&#x27;);\n  useEffect(() =&gt; { document.title = name ? &#x27;Hi &#x27; + name : &#x27;React&#x27;; }, [name]);\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;button onClick={() =&gt; setShow(!show)}&gt;{show ? &#x27;Hide&#x27; : &#x27;Show&#x27;} clock&lt;/button&gt;\n      {show &amp;&amp; &lt;Clock /&gt;}\n      &lt;p&gt;&lt;input value={name} onChange={e =&gt; setName(e.target.value)} placeholder=\&quot;sets document.title\&quot; /&gt;&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="hooks-2">2. useRef</h3>
+<p>A ref holds a value that survives renders <em>without</em> causing a re-render when changed. Its main use is reaching a DOM element: pass <code>ref={myRef}</code> and read <code>myRef.current</code> (for example to focus an input). It is also handy for timer ids or the previous value of something.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useRef, useState } from &#x27;react&#x27;;
+
+export default function App() {
+  const inputRef = useRef(null);
+  const renders = useRef(0);
+  const [n, setN] = useState(0);
+  renders.current += 1;                 // changing a ref does not re-render
+
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;input ref={inputRef} placeholder=&quot;click the button to focus me&quot; /&gt;{&#x27; &#x27;}
+      &lt;button onClick={() =&gt; inputRef.current.focus()}&gt;Focus&lt;/button&gt;
+      &lt;p&gt;Rendered {renders.current} times. &lt;button onClick={() =&gt; setN(n + 1)}&gt;re-render ({n})&lt;/button&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useRef, useState } from &#x27;react&#x27;;\n\nexport default function App() {\n  const inputRef = useRef(null);\n  const renders = useRef(0);\n  const [n, setN] = useState(0);\n  renders.current += 1;                 // changing a ref does not re-render\n\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;input ref={inputRef} placeholder=\&quot;click the button to focus me\&quot; /&gt;{&#x27; &#x27;}\n      &lt;button onClick={() =&gt; inputRef.current.focus()}&gt;Focus&lt;/button&gt;\n      &lt;p&gt;Rendered {renders.current} times. &lt;button onClick={() =&gt; setN(n + 1)}&gt;re-render ({n})&lt;/button&gt;&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="hooks-3">3. useMemo and useCallback</h3>
+<p><code>useMemo(() =&gt; compute(), [deps])</code> remembers an expensive result until a dependency changes. <code>useCallback(fn, [deps])</code> remembers a function so a child wrapped in <code>memo</code> can skip re-rendering. They are optimisations: reach for them only when something is actually slow. Watch the console to see what re-renders.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState, useMemo, useCallback, memo } from &#x27;react&#x27;;
+
+const Button = memo(function Button({ onClick, children }) {
+  console.log(&#x27;Button rendered:&#x27;, children);
+  return &lt;button onClick={onClick}&gt;{children}&lt;/button&gt;;
 });
 
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+function slowSum(n) {
+  console.log(&#x27;computing sum...&#x27;);
+  let s = 0; for (let i = 0; i &lt; n; i++) s += i; return s;
+}
+
+export default function App() {
+  const [n, setN] = useState(1000000);
+  const [other, setOther] = useState(0);
+  const sum = useMemo(() =&gt; slowSum(n), [n]);                 // only when n changes
+  const addOne = useCallback(() =&gt; setOther(o =&gt; o + 1), []); // same function every render
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;p&gt;sum(0..{n}) = {sum}&lt;/p&gt;
+      &lt;Button onClick={() =&gt; setN(n + 1000000)}&gt;Bigger n&lt;/Button&gt;{&#x27; &#x27;}
+      &lt;Button onClick={addOne}&gt;Other: {other}&lt;/Button&gt;
+    &lt;/div&gt;
+  );
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\napp.get(&#x27;/echo&#x27;, (req, res) =&gt; {\n  res.json({\n    method: req.method,\n    path: req.path,\n    url: req.originalUrl,\n    query: req.query,\n    host: req.hostname,\n    accepts: req.get(&#x27;accept&#x27;),\n    custom: req.get(&#x27;x-demo&#x27;) || &#x27;(send an X-Demo header)&#x27;,\n    headers: req.headers,\n  });\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h2 id="middleware">Part 2: Middleware, bodies and routers</h2>
-<p>Middleware are functions that run between the request and your route. They can change <code>req</code>/<code>res</code>, stop the request, or pass it on with <code>next()</code>.</p>
-<ul class="toc"><li><a href="#middleware-1">Middleware</a></li><li><a href="#middleware-2">JSON and form bodies</a></li><li><a href="#middleware-3">Routers and several files</a></li><li><a href="#middleware-4">Error handling</a></li><li><a href="#middleware-5">Async routes and timers</a></li></ul>
-<h3 id="middleware-1">1. Middleware</h3>
-<p>A middleware has the signature <code>(req, res, next)</code>. Register it with <code>app.use()</code>; it runs for every request below it, in the order written. Call <code>next()</code> to continue, or send a response to stop. Pass a path first (<code>app.use("/admin", fn)</code>) to limit it. Look at the console while sending requests.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState, useMemo, useCallback, memo } from &#x27;react&#x27;;\n\nconst Button = memo(function Button({ onClick, children }) {\n  console.log(&#x27;Button rendered:&#x27;, children);\n  return &lt;button onClick={onClick}&gt;{children}&lt;/button&gt;;\n});\n\nfunction slowSum(n) {\n  console.log(&#x27;computing sum...&#x27;);\n  let s = 0; for (let i = 0; i &lt; n; i++) s += i; return s;\n}\n\nexport default function App() {\n  const [n, setN] = useState(1000000);\n  const [other, setOther] = useState(0);\n  const sum = useMemo(() =&gt; slowSum(n), [n]);                 // only when n changes\n  const addOne = useCallback(() =&gt; setOther(o =&gt; o + 1), []); // same function every render\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;p&gt;sum(0..{n}) = {sum}&lt;/p&gt;\n      &lt;Button onClick={() =&gt; setN(n + 1000000)}&gt;Bigger n&lt;/Button&gt;{&#x27; &#x27;}\n      &lt;Button onClick={addOne}&gt;Other: {other}&lt;/Button&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="hooks-4">4. useReducer</h3>
+<p>When state has many related changes, a <em>reducer</em> keeps the rules in one function: <code>reducer(state, action)</code> returns the new state. Components only <code>dispatch({ type: ... })</code> what happened.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useReducer } from &#x27;react&#x27;;
 
-app.use((req, res, next) =&gt; {
-  console.log(&#x27;1. logger:&#x27;, req.method, req.url);
-  req.requestTime = new Date().toISOString();   // add data for later handlers
-  next();
-});
+function reducer(state, action) {
+  switch (action.type) {
+    case &#x27;inc&#x27;: return { ...state, count: state.count + state.step };
+    case &#x27;dec&#x27;: return { ...state, count: state.count - state.step };
+    case &#x27;step&#x27;: return { ...state, step: action.value };
+    case &#x27;reset&#x27;: return { count: 0, step: 1 };
+    default: throw new Error(&#x27;Unknown action &#x27; + action.type);
+  }
+}
 
-app.use(&#x27;/admin&#x27;, (req, res, next) =&gt; {
-  console.log(&#x27;2. admin check&#x27;);
-  if (req.query.key !== &#x27;123&#x27;) return res.status(403).send(&#x27;Forbidden: add ?key=123&#x27;);
-  next();
-});
-
-app.get(&#x27;/&#x27;, (req, res) =&gt; res.send(&#x27;Public, requested at &#x27; + req.requestTime));
-app.get(&#x27;/admin&#x27;, (req, res) =&gt; res.send(&#x27;Welcome, admin&#x27;));
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+export default function App() {
+  const [state, dispatch] = useReducer(reducer, { count: 0, step: 1 });
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;p&gt;Count: &lt;strong&gt;{state.count}&lt;/strong&gt; (step {state.step})&lt;/p&gt;
+      &lt;button onClick={() =&gt; dispatch({ type: &#x27;dec&#x27; })}&gt;-&lt;/button&gt;{&#x27; &#x27;}
+      &lt;button onClick={() =&gt; dispatch({ type: &#x27;inc&#x27; })}&gt;+&lt;/button&gt;{&#x27; &#x27;}
+      &lt;button onClick={() =&gt; dispatch({ type: &#x27;reset&#x27; })}&gt;Reset&lt;/button&gt;
+      &lt;p&gt;&lt;input type=&quot;range&quot; min=&quot;1&quot; max=&quot;10&quot; value={state.step} onChange={e =&gt; dispatch({ type: &#x27;step&#x27;, value: Number(e.target.value) })} /&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\napp.use((req, res, next) =&gt; {\n  console.log(&#x27;1. logger:&#x27;, req.method, req.url);\n  req.requestTime = new Date().toISOString();   // add data for later handlers\n  next();\n});\n\napp.use(&#x27;/admin&#x27;, (req, res, next) =&gt; {\n  console.log(&#x27;2. admin check&#x27;);\n  if (req.query.key !== &#x27;123&#x27;) return res.status(403).send(&#x27;Forbidden: add ?key=123&#x27;);\n  next();\n});\n\napp.get(&#x27;/&#x27;, (req, res) =&gt; res.send(&#x27;Public, requested at &#x27; + req.requestTime));\napp.get(&#x27;/admin&#x27;, (req, res) =&gt; res.send(&#x27;Welcome, admin&#x27;));\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="middleware-2">2. JSON and form bodies</h3>
-<p>A POST body is not read automatically. Add <code>express.json()</code> to parse JSON bodies and <code>express.urlencoded({ extended: true })</code> for HTML form bodies; the result appears in <code>req.body</code>. In the Request tab choose POST, open <b>Headers &amp; body</b> and type <code>{"name": "Ada"}</code>. Without the parser <code>req.body</code> is <code>undefined</code>.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useReducer } from &#x27;react&#x27;;\n\nfunction reducer(state, action) {\n  switch (action.type) {\n    case &#x27;inc&#x27;: return { ...state, count: state.count + state.step };\n    case &#x27;dec&#x27;: return { ...state, count: state.count - state.step };\n    case &#x27;step&#x27;: return { ...state, step: action.value };\n    case &#x27;reset&#x27;: return { count: 0, step: 1 };\n    default: throw new Error(&#x27;Unknown action &#x27; + action.type);\n  }\n}\n\nexport default function App() {\n  const [state, dispatch] = useReducer(reducer, { count: 0, step: 1 });\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;p&gt;Count: &lt;strong&gt;{state.count}&lt;/strong&gt; (step {state.step})&lt;/p&gt;\n      &lt;button onClick={() =&gt; dispatch({ type: &#x27;dec&#x27; })}&gt;-&lt;/button&gt;{&#x27; &#x27;}\n      &lt;button onClick={() =&gt; dispatch({ type: &#x27;inc&#x27; })}&gt;+&lt;/button&gt;{&#x27; &#x27;}\n      &lt;button onClick={() =&gt; dispatch({ type: &#x27;reset&#x27; })}&gt;Reset&lt;/button&gt;\n      &lt;p&gt;&lt;input type=\&quot;range\&quot; min=\&quot;1\&quot; max=\&quot;10\&quot; value={state.step} onChange={e =&gt; dispatch({ type: &#x27;step&#x27;, value: Number(e.target.value) })} /&gt;&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="hooks-5">5. Context: sharing data without props</h3>
+<p>Context lets a value (the theme, the logged-in user) reach any component below a provider without passing props through every level. Create it with <code>createContext</code>, wrap the tree in <code>&lt;Ctx.Provider value=...&gt;</code> and read it with <code>useContext</code>.</p>
+<p class="lbl">ThemeContext.jsx</p>
+<pre class="ex"><code>import { createContext, useContext, useState } from &#x27;react&#x27;;
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+const ThemeContext = createContext(&#x27;light&#x27;);
 
-app.post(&#x27;/users&#x27;, (req, res) =&gt; {
-  console.log(&#x27;body:&#x27;, req.body);
-  const { name } = req.body || {};
-  if (!name) return res.status(400).json({ error: &#x27;name is required&#x27; });
-  res.status(201).json({ id: 1, name });
-});
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState(&#x27;light&#x27;);
+  const toggle = () =&gt; setTheme(t =&gt; t === &#x27;light&#x27; ? &#x27;dark&#x27; : &#x27;light&#x27;);
+  return &lt;ThemeContext.Provider value={{ theme, toggle }}&gt;{children}&lt;/ThemeContext.Provider&gt;;
+}
+export const useTheme = () =&gt; useContext(ThemeContext);
 </code></pre>
-<div class="note">To send a form body, add the header <code>Content-Type: application/x-www-form-urlencoded</code> and the body <code>name=Ada&amp;age=36</code>. Send broken JSON to see Express answer 400.</div>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\napp.use(express.json());\napp.use(express.urlencoded({ extended: true }));\n\napp.post(&#x27;/users&#x27;, (req, res) =&gt; {\n  console.log(&#x27;body:&#x27;, req.body);\n  const { name } = req.body || {};\n  if (!name) return res.status(400).json({ error: &#x27;name is required&#x27; });\n  res.status(201).json({ id: 1, name });\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="middleware-3">3. Routers and several files</h3>
-<p><code>express.Router()</code> is a mini-app for a group of routes. Put it in its own file, export it with <code>module.exports</code> and mount it under a prefix with <code>app.use("/api/users", router)</code>. Inside the router the paths are relative to the prefix. Use <b>+ File</b> to create files like this.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const usersRouter = require(&#x27;./routes/users&#x27;);
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useTheme } from &#x27;./ThemeContext&#x27;;
 
-const app = express();
-app.use(express.json());
-app.use(&#x27;/api/users&#x27;, usersRouter);       // GET /api/users, GET /api/users/1 ...
+function Toolbar() {
+  const { theme, toggle } = useTheme();      // deep inside the tree, no props needed
+  return &lt;button onClick={toggle}&gt;Switch to {theme === &#x27;light&#x27; ? &#x27;dark&#x27; : &#x27;light&#x27;}&lt;/button&gt;;
+}
 
-app.get(&#x27;/&#x27;, (req, res) =&gt; res.send(&#x27;See /api/users&#x27;));
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+export default function App() {
+  const { theme } = useTheme();
+  return (
+    &lt;div className=&quot;app&quot; style={{ background: theme === &#x27;dark&#x27; ? &#x27;#111827&#x27; : &#x27;white&#x27;, color: theme === &#x27;dark&#x27; ? &#x27;white&#x27; : &#x27;black&#x27; }}&gt;
+      &lt;h1&gt;Theme: {theme}&lt;/h1&gt;
+      &lt;Toolbar /&gt;
+    &lt;/div&gt;
+  );
+}
 </code></pre>
-<p class="lbl">routes/users.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const router = express.Router();
-const users = require(&#x27;../data/users.json&#x27;);
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport { ThemeProvider } from &#x27;./ThemeContext&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(\n  &lt;ThemeProvider&gt;&lt;App /&gt;&lt;/ThemeProvider&gt;\n);\n&quot;, &quot;ThemeContext.jsx&quot;: &quot;import { createContext, useContext, useState } from &#x27;react&#x27;;\n\nconst ThemeContext = createContext(&#x27;light&#x27;);\n\nexport function ThemeProvider({ children }) {\n  const [theme, setTheme] = useState(&#x27;light&#x27;);\n  const toggle = () =&gt; setTheme(t =&gt; t === &#x27;light&#x27; ? &#x27;dark&#x27; : &#x27;light&#x27;);\n  return &lt;ThemeContext.Provider value={{ theme, toggle }}&gt;{children}&lt;/ThemeContext.Provider&gt;;\n}\nexport const useTheme = () =&gt; useContext(ThemeContext);\n&quot;, &quot;App.jsx&quot;: &quot;import { useTheme } from &#x27;./ThemeContext&#x27;;\n\nfunction Toolbar() {\n  const { theme, toggle } = useTheme();      // deep inside the tree, no props needed\n  return &lt;button onClick={toggle}&gt;Switch to {theme === &#x27;light&#x27; ? &#x27;dark&#x27; : &#x27;light&#x27;}&lt;/button&gt;;\n}\n\nexport default function App() {\n  const { theme } = useTheme();\n  return (\n    &lt;div className=\&quot;app\&quot; style={{ background: theme === &#x27;dark&#x27; ? &#x27;#111827&#x27; : &#x27;white&#x27;, color: theme === &#x27;dark&#x27; ? &#x27;white&#x27; : &#x27;black&#x27; }}&gt;\n      &lt;h1&gt;Theme: {theme}&lt;/h1&gt;\n      &lt;Toolbar /&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;ThemeContext.jsx&quot;}">Open in playground</button></p>
+<h3 id="hooks-6">6. Custom hooks</h3>
+<p>A custom hook is just a function whose name starts with <code>use</code> that calls other hooks. It lets you reuse logic (not UI) between components. Put it in its own file and import it.</p>
+<p class="lbl">useToggle.js</p>
+<pre class="ex"><code>import { useState, useCallback } from &#x27;react&#x27;;
 
-router.get(&#x27;/&#x27;, (req, res) =&gt; res.json(users));
-
-router.get(&#x27;/:id&#x27;, (req, res) =&gt; {
-  const user = users.find(u =&gt; u.id === Number(req.params.id));
-  user ? res.json(user) : res.status(404).json({ error: &#x27;No such user&#x27; });
-});
-
-module.exports = router;
+export default function useToggle(initial = false) {
+  const [on, setOn] = useState(initial);
+  const toggle = useCallback(() =&gt; setOn(v =&gt; !v), []);
+  return [on, toggle];
+}
 </code></pre>
-<p class="lbl">data/users.json</p>
+<p class="lbl">useCounter.js</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
+
+export default function useCounter(start = 0, step = 1) {
+  const [n, setN] = useState(start);
+  return { n, inc: () =&gt; setN(n + step), dec: () =&gt; setN(n - step), reset: () =&gt; setN(start) };
+}
+</code></pre>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import useToggle from &#x27;./useToggle&#x27;;
+import useCounter from &#x27;./useCounter&#x27;;
+
+export default function App() {
+  const [open, toggleOpen] = useToggle(false);
+  const a = useCounter(0, 1);
+  const b = useCounter(100, 10);
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;button onClick={toggleOpen}&gt;{open ? &#x27;Hide&#x27; : &#x27;Show&#x27;} details&lt;/button&gt;
+      {open &amp;&amp; &lt;p&gt;Hooks can be reused in any component.&lt;/p&gt;}
+      &lt;p&gt;A: {a.n} &lt;button onClick={a.inc}&gt;+&lt;/button&gt; &lt;button onClick={a.dec}&gt;-&lt;/button&gt;&lt;/p&gt;
+      &lt;p&gt;B: {b.n} &lt;button onClick={b.inc}&gt;+10&lt;/button&gt; &lt;button onClick={b.reset}&gt;reset&lt;/button&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;useToggle.js&quot;: &quot;import { useState, useCallback } from &#x27;react&#x27;;\n\nexport default function useToggle(initial = false) {\n  const [on, setOn] = useState(initial);\n  const toggle = useCallback(() =&gt; setOn(v =&gt; !v), []);\n  return [on, toggle];\n}\n&quot;, &quot;useCounter.js&quot;: &quot;import { useState } from &#x27;react&#x27;;\n\nexport default function useCounter(start = 0, step = 1) {\n  const [n, setN] = useState(start);\n  return { n, inc: () =&gt; setN(n + step), dec: () =&gt; setN(n - step), reset: () =&gt; setN(start) };\n}\n&quot;, &quot;App.jsx&quot;: &quot;import useToggle from &#x27;./useToggle&#x27;;\nimport useCounter from &#x27;./useCounter&#x27;;\n\nexport default function App() {\n  const [open, toggleOpen] = useToggle(false);\n  const a = useCounter(0, 1);\n  const b = useCounter(100, 10);\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;button onClick={toggleOpen}&gt;{open ? &#x27;Hide&#x27; : &#x27;Show&#x27;} details&lt;/button&gt;\n      {open &amp;&amp; &lt;p&gt;Hooks can be reused in any component.&lt;/p&gt;}\n      &lt;p&gt;A: {a.n} &lt;button onClick={a.inc}&gt;+&lt;/button&gt; &lt;button onClick={a.dec}&gt;-&lt;/button&gt;&lt;/p&gt;\n      &lt;p&gt;B: {b.n} &lt;button onClick={b.inc}&gt;+10&lt;/button&gt; &lt;button onClick={b.reset}&gt;reset&lt;/button&gt;&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;useToggle.js&quot;}">Open in playground</button></p>
+<h2 id="project">Part 4: Real projects</h2>
+<p>How to organise files, handle data and debug.</p>
+<ul class="toc"><li><a href="#project-1">Several files and folders</a></li><li><a href="#project-2">Loading data and handling errors</a></li><li><a href="#project-3">Debugging with the console</a></li></ul>
+<h3 id="project-1">1. Several files and folders</h3>
+<p>Split the app into files: one component per file, plus helpers and data. Use <b>+ File</b> and type a path such as <code>components/Header.jsx</code> to create a folder. Import with relative paths: <code>./</code> is the current folder, <code>../</code> the parent. Use <code>export default</code> for the main thing in a file and <code>export</code> (named) for extras.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import Header from &#x27;./components/Header&#x27;;
+import ProductList from &#x27;./components/ProductList&#x27;;
+import products from &#x27;./data/products.json&#x27;;
+import { formatPrice } from &#x27;./utils/format&#x27;;
+
+export default function App() {
+  const total = products.reduce((s, p) =&gt; s + p.price, 0);
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;Header title=&quot;Catalogue&quot; /&gt;
+      &lt;ProductList items={products} /&gt;
+      &lt;p&gt;Everything costs {formatPrice(total)}.&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p class="lbl">components/Header.jsx</p>
+<pre class="ex"><code>export default function Header({ title }) {
+  return &lt;h1&gt;{title}&lt;/h1&gt;;
+}
+</code></pre>
+<p class="lbl">components/ProductList.jsx</p>
+<pre class="ex"><code>import { formatPrice } from &#x27;../utils/format&#x27;;
+
+export default function ProductList({ items }) {
+  return (
+    &lt;ul&gt;
+      {items.map(p =&gt; &lt;li key={p.id}&gt;{p.name}: {formatPrice(p.price)}&lt;/li&gt;)}
+    &lt;/ul&gt;
+  );
+}
+</code></pre>
+<p class="lbl">utils/format.js</p>
+<pre class="ex"><code>export function formatPrice(n) {
+  return &#x27;$&#x27; + n.toFixed(2);
+}
+</code></pre>
+<p class="lbl">data/products.json</p>
 <pre class="ex"><code>[
-  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Ada&quot; },
-  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Alan&quot; }
+  { &quot;id&quot;: 1, &quot;name&quot;: &quot;Pen&quot;, &quot;price&quot;: 1.5 },
+  { &quot;id&quot;: 2, &quot;name&quot;: &quot;Book&quot;, &quot;price&quot;: 12 },
+  { &quot;id&quot;: 3, &quot;name&quot;: &quot;Lamp&quot;, &quot;price&quot;: 30 }
 ]
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst usersRouter = require(&#x27;./routes/users&#x27;);\n\nconst app = express();\napp.use(express.json());\napp.use(&#x27;/api/users&#x27;, usersRouter);       // GET /api/users, GET /api/users/1 ...\n\napp.get(&#x27;/&#x27;, (req, res) =&gt; res.send(&#x27;See /api/users&#x27;));\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;, &quot;routes/users.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst router = express.Router();\nconst users = require(&#x27;../data/users.json&#x27;);\n\nrouter.get(&#x27;/&#x27;, (req, res) =&gt; res.json(users));\n\nrouter.get(&#x27;/:id&#x27;, (req, res) =&gt; {\n  const user = users.find(u =&gt; u.id === Number(req.params.id));\n  user ? res.json(user) : res.status(404).json({ error: &#x27;No such user&#x27; });\n});\n\nmodule.exports = router;\n&quot;, &quot;data/users.json&quot;: &quot;[\n  { \&quot;id\&quot;: 1, \&quot;name\&quot;: \&quot;Ada\&quot; },\n  { \&quot;id\&quot;: 2, \&quot;name\&quot;: \&quot;Alan\&quot; }\n]\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="middleware-4">4. Error handling</h3>
-<p>If a handler throws, or you call <code>next(err)</code>, Express skips to the <em>error-handling middleware</em>: a function with <b>four</b> parameters <code>(err, req, res, next)</code> registered after your routes. Set <code>err.status</code> to choose the response code. Always add a catch-all 404 handler before it. In Express 5, a rejected promise in an <code>async</code> handler is passed on automatically.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import Header from &#x27;./components/Header&#x27;;\nimport ProductList from &#x27;./components/ProductList&#x27;;\nimport products from &#x27;./data/products.json&#x27;;\nimport { formatPrice } from &#x27;./utils/format&#x27;;\n\nexport default function App() {\n  const total = products.reduce((s, p) =&gt; s + p.price, 0);\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;Header title=\&quot;Catalogue\&quot; /&gt;\n      &lt;ProductList items={products} /&gt;\n      &lt;p&gt;Everything costs {formatPrice(total)}.&lt;/p&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;components/Header.jsx&quot;: &quot;export default function Header({ title }) {\n  return &lt;h1&gt;{title}&lt;/h1&gt;;\n}\n&quot;, &quot;components/ProductList.jsx&quot;: &quot;import { formatPrice } from &#x27;../utils/format&#x27;;\n\nexport default function ProductList({ items }) {\n  return (\n    &lt;ul&gt;\n      {items.map(p =&gt; &lt;li key={p.id}&gt;{p.name}: {formatPrice(p.price)}&lt;/li&gt;)}\n    &lt;/ul&gt;\n  );\n}\n&quot;, &quot;utils/format.js&quot;: &quot;export function formatPrice(n) {\n  return &#x27;$&#x27; + n.toFixed(2);\n}\n&quot;, &quot;data/products.json&quot;: &quot;[\n  { \&quot;id\&quot;: 1, \&quot;name\&quot;: \&quot;Pen\&quot;, \&quot;price\&quot;: 1.5 },\n  { \&quot;id\&quot;: 2, \&quot;name\&quot;: \&quot;Book\&quot;, \&quot;price\&quot;: 12 },\n  { \&quot;id\&quot;: 3, \&quot;name\&quot;: \&quot;Lamp\&quot;, \&quot;price\&quot;: 30 }\n]\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="project-2">2. Loading data and handling errors</h3>
+<p>Load data in an effect, and keep three pieces of state: loading, error and data. Always show something for each. Here a fake API (a promise with a delay) stands in for a real server; with a real one you would call <code>fetch(url)</code> in the same place. An <em>error boundary</em> catches errors thrown while rendering so one broken component does not blank the whole app.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState, useEffect } from &#x27;react&#x27;;
 
-app.get(&#x27;/ok&#x27;, (req, res) =&gt; res.send(&#x27;fine&#x27;));
-app.get(&#x27;/throw&#x27;, () =&gt; { throw new Error(&#x27;sync error&#x27;); });
-app.get(&#x27;/async&#x27;, async () =&gt; { throw new Error(&#x27;async error&#x27;); });
-app.get(&#x27;/bad/:id&#x27;, (req, res, next) =&gt; {
-  if (isNaN(req.params.id)) {
-    const err = new Error(&#x27;id must be a number&#x27;);
-    err.status = 400;
-    return next(err);
-  }
-  res.send(&#x27;id ok&#x27;);
-});
+const fakeApi = () =&gt; new Promise(res =&gt; setTimeout(() =&gt; res([{ id: 1, title: &#x27;First post&#x27; }, { id: 2, title: &#x27;Second post&#x27; }]), 700));
 
-// 404: nothing above matched
-app.use((req, res) =&gt; res.status(404).json({ error: &#x27;Not found&#x27; }));
+export default function App() {
+  const [state, setState] = useState({ loading: true, error: null, posts: [] });
 
-// error handler: four parameters, registered last
-app.use((err, req, res, next) =&gt; {
-  console.error(&#x27;Caught:&#x27;, err.message);
-  res.status(err.status || 500).json({ error: err.message });
-});
+  useEffect(() =&gt; {
+    let cancelled = false;
+    fakeApi()
+      .then(posts =&gt; { if (!cancelled) setState({ loading: false, error: null, posts }); })
+      .catch(error =&gt; { if (!cancelled) setState({ loading: false, error, posts: [] }); });
+    return () =&gt; { cancelled = true; };       // ignore a late answer if we were removed
+  }, []);
 
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+  if (state.loading) return &lt;div className=&quot;app&quot;&gt;Loading...&lt;/div&gt;;
+  if (state.error) return &lt;div className=&quot;app&quot;&gt;Error: {state.error.message}&lt;/div&gt;;
+  return &lt;div className=&quot;app&quot;&gt;&lt;h1&gt;Posts&lt;/h1&gt;&lt;ul&gt;{state.posts.map(p =&gt; &lt;li key={p.id}&gt;{p.title}&lt;/li&gt;)}&lt;/ul&gt;&lt;/div&gt;;
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\napp.get(&#x27;/ok&#x27;, (req, res) =&gt; res.send(&#x27;fine&#x27;));\napp.get(&#x27;/throw&#x27;, () =&gt; { throw new Error(&#x27;sync error&#x27;); });\napp.get(&#x27;/async&#x27;, async () =&gt; { throw new Error(&#x27;async error&#x27;); });\napp.get(&#x27;/bad/:id&#x27;, (req, res, next) =&gt; {\n  if (isNaN(req.params.id)) {\n    const err = new Error(&#x27;id must be a number&#x27;);\n    err.status = 400;\n    return next(err);\n  }\n  res.send(&#x27;id ok&#x27;);\n});\n\n// 404: nothing above matched\napp.use((req, res) =&gt; res.status(404).json({ error: &#x27;Not found&#x27; }));\n\n// error handler: four parameters, registered last\napp.use((err, req, res, next) =&gt; {\n  console.error(&#x27;Caught:&#x27;, err.message);\n  res.status(err.status || 500).json({ error: err.message });\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="middleware-5">5. Async routes and timers</h3>
-<p>Handlers can be <code>async</code> and <code>await</code> promises, which is how you will talk to databases and other services. Here a pretend database function waits 300 ms. Use try/catch for errors you want to handle yourself; let the rest reach the error handler.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
+<div class="note">The "Async data + error boundary" example in the drop-down shows the same idea with a reusable hook and an error boundary class.</div>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState, useEffect } from &#x27;react&#x27;;\n\nconst fakeApi = () =&gt; new Promise(res =&gt; setTimeout(() =&gt; res([{ id: 1, title: &#x27;First post&#x27; }, { id: 2, title: &#x27;Second post&#x27; }]), 700));\n\nexport default function App() {\n  const [state, setState] = useState({ loading: true, error: null, posts: [] });\n\n  useEffect(() =&gt; {\n    let cancelled = false;\n    fakeApi()\n      .then(posts =&gt; { if (!cancelled) setState({ loading: false, error: null, posts }); })\n      .catch(error =&gt; { if (!cancelled) setState({ loading: false, error, posts: [] }); });\n    return () =&gt; { cancelled = true; };       // ignore a late answer if we were removed\n  }, []);\n\n  if (state.loading) return &lt;div className=\&quot;app\&quot;&gt;Loading...&lt;/div&gt;;\n  if (state.error) return &lt;div className=\&quot;app\&quot;&gt;Error: {state.error.message}&lt;/div&gt;;\n  return &lt;div className=\&quot;app\&quot;&gt;&lt;h1&gt;Posts&lt;/h1&gt;&lt;ul&gt;{state.posts.map(p =&gt; &lt;li key={p.id}&gt;{p.title}&lt;/li&gt;)}&lt;/ul&gt;&lt;/div&gt;;\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h3 id="project-3">3. Debugging with the console</h3>
+<p>Open this project, press Run, then <b>Close</b> the preview and read the console. You will see React's warning about missing keys and an error with a line number. Click the arrow next to <code>stack</code> for the call stack. Use <code>console.log(value)</code> to inspect data (objects open with a click), <code>console.table(array)</code> for lists, and the <code>&gt;</code> prompt to try expressions in the running app.</p>
+<p class="lbl">App.jsx</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
 
-const wait = ms =&gt; new Promise(r =&gt; setTimeout(r, ms));
-async function findUser(id) {
-  await wait(300);                              // pretend this is a database
-  return id === 1 ? { id: 1, name: &#x27;Ada&#x27; } : null;
+export default function App() {
+  const [items] = useState([{ name: &#x27;a&#x27;, qty: 1 }, { name: &#x27;b&#x27;, qty: 2 }]);
+  console.table(items);
+  console.log(&#x27;items:&#x27;, items);
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;ul&gt;{items.map(i =&gt; &lt;li&gt;{i.name}: {i.qty}&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;button onClick={() =&gt; { throw new Error(&#x27;thrown inside an event handler&#x27;); }}&gt;Throw an error&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.jsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)).render(&lt;App /&gt;);\n&quot;, &quot;App.jsx&quot;: &quot;import { useState } from &#x27;react&#x27;;\n\nexport default function App() {\n  const [items] = useState([{ name: &#x27;a&#x27;, qty: 1 }, { name: &#x27;b&#x27;, qty: 2 }]);\n  console.table(items);\n  console.log(&#x27;items:&#x27;, items);\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;ul&gt;{items.map(i =&gt; &lt;li&gt;{i.name}: {i.qty}&lt;/li&gt;)}&lt;/ul&gt;\n      &lt;button onClick={() =&gt; { throw new Error(&#x27;thrown inside an event handler&#x27;); }}&gt;Throw an error&lt;/button&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;App.jsx&quot;}">Open in playground</button></p>
+<h2 id="ts">Part 5: TypeScript</h2>
+<p>TypeScript is JavaScript plus <em>types</em>: notes about what kind of value each variable, prop or function holds. Name files <code>.tsx</code> (with JSX) or <code>.ts</code> (without). The playground removes the types and runs the result, and it reports syntax errors. It does <b>not</b> check the types, so use your own editor with <code>tsc</code> for that.</p>
+<ul class="toc"><li><a href="#ts-1">Typed props</a></li><li><a href="#ts-2">Typed state and events</a></li><li><a href="#ts-3">Shared types in a .ts file</a></li><li><a href="#ts-4">Errors point to your TypeScript lines</a></li></ul>
+<h3 id="ts-1">1. Typed props</h3>
+<p>Describe a component's props with an <code>interface</code>. A <code>?</code> makes a prop optional, and a union such as <code>'info' | 'danger'</code> limits the allowed strings.</p>
+<p class="lbl">App.tsx</p>
+<pre class="ex"><code>interface GreetingProps {
+  name: string;
+  excited?: boolean;
 }
 
-app.get(&#x27;/users/:id&#x27;, async (req, res) =&gt; {
-  const user = await findUser(Number(req.params.id));
-  if (!user) return res.status(404).json({ error: &#x27;User not found&#x27; });
-  res.json(user);
-});
-
-app.get(&#x27;/parallel&#x27;, async (req, res) =&gt; {
-  const t = Date.now();
-  const [a, b] = await Promise.all([findUser(1), findUser(1)]);   // runs together
-  res.json({ a, b, tookMs: Date.now() - t });
-});
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
-</code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\nconst wait = ms =&gt; new Promise(r =&gt; setTimeout(r, ms));\nasync function findUser(id) {\n  await wait(300);                              // pretend this is a database\n  return id === 1 ? { id: 1, name: &#x27;Ada&#x27; } : null;\n}\n\napp.get(&#x27;/users/:id&#x27;, async (req, res) =&gt; {\n  const user = await findUser(Number(req.params.id));\n  if (!user) return res.status(404).json({ error: &#x27;User not found&#x27; });\n  res.json(user);\n});\n\napp.get(&#x27;/parallel&#x27;, async (req, res) =&gt; {\n  const t = Date.now();\n  const [a, b] = await Promise.all([findUser(1), findUser(1)]);   // runs together\n  res.json({ a, b, tookMs: Date.now() - t });\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h2 id="rest">Part 3: Building a REST API</h2>
-<p>REST means using URLs for <em>things</em> (nouns) and HTTP methods for <em>actions</em>.</p>
-<ul class="toc"><li><a href="#rest-1">CRUD with an in-memory list</a></li><li><a href="#rest-2">Validation, filtering and paging</a></li><li><a href="#rest-3">Simple token authentication</a></li></ul>
-<h3 id="rest-1">1. CRUD with an in-memory list</h3>
-<p>Create, Read, Update, Delete: the four things most APIs do. The data lives in a JavaScript array, so it resets on each Run. Use the right method and status: <b>201</b> for created, <b>200</b> for success, <b>204</b> for success with no body, <b>400</b> for bad input, <b>404</b> for a missing thing.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
-app.use(express.json());
-
-let nextId = 4;
-const books = [
-  { id: 1, title: &#x27;Dune&#x27;, year: 1965 },
-  { id: 2, title: &#x27;Emma&#x27;, year: 1815 },
-  { id: 3, title: &#x27;Ulysses&#x27;, year: 1922 },
-];
-
-app.get(&#x27;/books&#x27;, (req, res) =&gt; res.json(books));
-
-app.get(&#x27;/books/:id&#x27;, (req, res) =&gt; {
-  const book = books.find(b =&gt; b.id === Number(req.params.id));
-  if (!book) return res.status(404).json({ error: &#x27;Book not found&#x27; });
-  res.json(book);
-});
-
-app.post(&#x27;/books&#x27;, (req, res) =&gt; {
-  const { title, year } = req.body || {};
-  if (!title) return res.status(400).json({ error: &#x27;title is required&#x27; });
-  const book = { id: nextId++, title, year: year || null };
-  books.push(book);
-  res.status(201).json(book);
-});
-
-app.put(&#x27;/books/:id&#x27;, (req, res) =&gt; {
-  const i = books.findIndex(b =&gt; b.id === Number(req.params.id));
-  if (i &lt; 0) return res.status(404).json({ error: &#x27;Book not found&#x27; });
-  books[i] = { id: books[i].id, title: req.body.title, year: req.body.year };
-  res.json(books[i]);
-});
-
-app.delete(&#x27;/books/:id&#x27;, (req, res) =&gt; {
-  const i = books.findIndex(b =&gt; b.id === Number(req.params.id));
-  if (i &lt; 0) return res.status(404).json({ error: &#x27;Book not found&#x27; });
-  books.splice(i, 1);
-  res.sendStatus(204);
-});
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
-</code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\napp.use(express.json());\n\nlet nextId = 4;\nconst books = [\n  { id: 1, title: &#x27;Dune&#x27;, year: 1965 },\n  { id: 2, title: &#x27;Emma&#x27;, year: 1815 },\n  { id: 3, title: &#x27;Ulysses&#x27;, year: 1922 },\n];\n\napp.get(&#x27;/books&#x27;, (req, res) =&gt; res.json(books));\n\napp.get(&#x27;/books/:id&#x27;, (req, res) =&gt; {\n  const book = books.find(b =&gt; b.id === Number(req.params.id));\n  if (!book) return res.status(404).json({ error: &#x27;Book not found&#x27; });\n  res.json(book);\n});\n\napp.post(&#x27;/books&#x27;, (req, res) =&gt; {\n  const { title, year } = req.body || {};\n  if (!title) return res.status(400).json({ error: &#x27;title is required&#x27; });\n  const book = { id: nextId++, title, year: year || null };\n  books.push(book);\n  res.status(201).json(book);\n});\n\napp.put(&#x27;/books/:id&#x27;, (req, res) =&gt; {\n  const i = books.findIndex(b =&gt; b.id === Number(req.params.id));\n  if (i &lt; 0) return res.status(404).json({ error: &#x27;Book not found&#x27; });\n  books[i] = { id: books[i].id, title: req.body.title, year: req.body.year };\n  res.json(books[i]);\n});\n\napp.delete(&#x27;/books/:id&#x27;, (req, res) =&gt; {\n  const i = books.findIndex(b =&gt; b.id === Number(req.params.id));\n  if (i &lt; 0) return res.status(404).json({ error: &#x27;Book not found&#x27; });\n  books.splice(i, 1);\n  res.sendStatus(204);\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="rest-2">2. Validation, filtering and paging</h3>
-<p>Never trust input. Check types and ranges and answer with <b>400</b> (or <b>422</b>) and a helpful message. Lists usually accept <code>?search=</code>, <code>?sort=</code> and <code>?page=&amp;limit=</code>. Try <code>/items?search=pen&amp;sort=price&amp;page=1&amp;limit=2</code>.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
-app.use(express.json());
-
-const items = [
-  { id: 1, name: &#x27;Pen&#x27;, price: 1.5 }, { id: 2, name: &#x27;Pencil&#x27;, price: 0.8 },
-  { id: 3, name: &#x27;Notebook&#x27;, price: 4 }, { id: 4, name: &#x27;Backpack&#x27;, price: 35 },
-  { id: 5, name: &#x27;Penknife&#x27;, price: 12 },
-];
-
-app.get(&#x27;/items&#x27;, (req, res) =&gt; {
-  const { search = &#x27;&#x27;, sort, page = &#x27;1&#x27;, limit = &#x27;3&#x27; } = req.query;
-  let list = items.filter(i =&gt; i.name.toLowerCase().includes(search.toLowerCase()));
-  if (sort === &#x27;price&#x27;) list = [...list].sort((a, b) =&gt; a.price - b.price);
-  const p = Math.max(1, parseInt(page, 10) || 1), n = Math.min(50, parseInt(limit, 10) || 3);
-  res.json({ total: list.length, page: p, items: list.slice((p - 1) * n, p * n) });
-});
-
-app.post(&#x27;/items&#x27;, (req, res) =&gt; {
-  const { name, price } = req.body || {};
-  const errors = [];
-  if (typeof name !== &#x27;string&#x27; || name.trim().length &lt; 2) errors.push(&#x27;name must be a string of at least 2 characters&#x27;);
-  if (typeof price !== &#x27;number&#x27; || price &lt; 0) errors.push(&#x27;price must be a number, 0 or more&#x27;);
-  if (errors.length) return res.status(400).json({ errors });
-  const item = { id: items.length + 1, name: name.trim(), price };
-  items.push(item);
-  res.status(201).json(item);
-});
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
-</code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\napp.use(express.json());\n\nconst items = [\n  { id: 1, name: &#x27;Pen&#x27;, price: 1.5 }, { id: 2, name: &#x27;Pencil&#x27;, price: 0.8 },\n  { id: 3, name: &#x27;Notebook&#x27;, price: 4 }, { id: 4, name: &#x27;Backpack&#x27;, price: 35 },\n  { id: 5, name: &#x27;Penknife&#x27;, price: 12 },\n];\n\napp.get(&#x27;/items&#x27;, (req, res) =&gt; {\n  const { search = &#x27;&#x27;, sort, page = &#x27;1&#x27;, limit = &#x27;3&#x27; } = req.query;\n  let list = items.filter(i =&gt; i.name.toLowerCase().includes(search.toLowerCase()));\n  if (sort === &#x27;price&#x27;) list = [...list].sort((a, b) =&gt; a.price - b.price);\n  const p = Math.max(1, parseInt(page, 10) || 1), n = Math.min(50, parseInt(limit, 10) || 3);\n  res.json({ total: list.length, page: p, items: list.slice((p - 1) * n, p * n) });\n});\n\napp.post(&#x27;/items&#x27;, (req, res) =&gt; {\n  const { name, price } = req.body || {};\n  const errors = [];\n  if (typeof name !== &#x27;string&#x27; || name.trim().length &lt; 2) errors.push(&#x27;name must be a string of at least 2 characters&#x27;);\n  if (typeof price !== &#x27;number&#x27; || price &lt; 0) errors.push(&#x27;price must be a number, 0 or more&#x27;);\n  if (errors.length) return res.status(400).json({ errors });\n  const item = { id: items.length + 1, name: name.trim(), price };\n  items.push(item);\n  res.status(201).json(item);\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="rest-3">3. Simple token authentication</h3>
-<p>Protect routes with middleware that checks a header. A real app would verify a signed token (JWT) or a session; this lesson shows the shape. A client logs in to get a token, then sends <code>Authorization: Bearer &lt;token&gt;</code> with later requests. Status <b>401</b> means "who are you?", <b>403</b> means "you may not".</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const crypto = require(&#x27;crypto&#x27;);
-const app = express();
-app.use(express.json());
-
-const tokens = new Map();                       // token -&gt; username
-const USERS = { ada: &#x27;lovelace&#x27;, alan: &#x27;turing&#x27; };
-
-app.post(&#x27;/login&#x27;, (req, res) =&gt; {
-  const { username, password } = req.body || {};
-  if (USERS[username] !== password) return res.status(401).json({ error: &#x27;Wrong username or password&#x27; });
-  const token = crypto.randomUUID();
-  tokens.set(token, username);
-  res.json({ token });
-});
-
-function auth(req, res, next) {
-  const header = req.get(&#x27;authorization&#x27;) || &#x27;&#x27;;
-  const user = tokens.get(header.replace(&#x27;Bearer &#x27;, &#x27;&#x27;));
-  if (!user) return res.status(401).json({ error: &#x27;Log in first&#x27; });
-  req.user = user;
-  next();
+function Greeting({ name, excited = false }: GreetingProps) {
+  return &lt;h1&gt;Hello, {name}{excited ? &#x27;!&#x27; : &#x27;.&#x27;}&lt;/h1&gt;;
 }
 
-app.get(&#x27;/me&#x27;, auth, (req, res) =&gt; res.json({ user: req.user }));   // middleware for one route
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+export default function App() {
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;Greeting name=&quot;Asha&quot; excited /&gt;
+      &lt;Greeting name=&quot;Ravi&quot; /&gt;
+    &lt;/div&gt;
+  );
+}
 </code></pre>
-<div class="note">Send <code>POST /login</code> with body <code>{"username":"ada","password":"lovelace"}</code>, copy the token, then <code>GET /me</code> with the header <code>Authorization: Bearer &lt;token&gt;</code>.</div>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst crypto = require(&#x27;crypto&#x27;);\nconst app = express();\napp.use(express.json());\n\nconst tokens = new Map();                       // token -&gt; username\nconst USERS = { ada: &#x27;lovelace&#x27;, alan: &#x27;turing&#x27; };\n\napp.post(&#x27;/login&#x27;, (req, res) =&gt; {\n  const { username, password } = req.body || {};\n  if (USERS[username] !== password) return res.status(401).json({ error: &#x27;Wrong username or password&#x27; });\n  const token = crypto.randomUUID();\n  tokens.set(token, username);\n  res.json({ token });\n});\n\nfunction auth(req, res, next) {\n  const header = req.get(&#x27;authorization&#x27;) || &#x27;&#x27;;\n  const user = tokens.get(header.replace(&#x27;Bearer &#x27;, &#x27;&#x27;));\n  if (!user) return res.status(401).json({ error: &#x27;Log in first&#x27; });\n  req.user = user;\n  next();\n}\n\napp.get(&#x27;/me&#x27;, auth, (req, res) =&gt; res.json({ user: req.user }));   // middleware for one route\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h2 id="tools">Part 4: Testing and debugging</h2>
-<p>Ways to check that your server really does what you think.</p>
-<ul class="toc"><li><a href="#tools-1">Calling your server with fetch</a></li><li><a href="#tools-2">Reading errors and the console</a></li><li><a href="#tools-3">Cookies, headers and CORS</a></li></ul>
-<h3 id="tools-1">1. Calling your server with fetch</h3>
-<p>Inside the playground, <code>fetch()</code> to <code>localhost</code> (or a relative path) is delivered to your own app. That lets you write a small self-test that runs when the server starts, or try things from the console prompt: <code>await fetch("/users").then(r =&gt; r.json())</code>.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const assert = require(&#x27;assert&#x27;);
-const app = express();
-app.use(express.json());
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.tsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)!).render(&lt;App /&gt;);\n&quot;, &quot;App.tsx&quot;: &quot;interface GreetingProps {\n  name: string;\n  excited?: boolean;\n}\n\nfunction Greeting({ name, excited = false }: GreetingProps) {\n  return &lt;h1&gt;Hello, {name}{excited ? &#x27;!&#x27; : &#x27;.&#x27;}&lt;/h1&gt;;\n}\n\nexport default function App() {\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;Greeting name=\&quot;Asha\&quot; excited /&gt;\n      &lt;Greeting name=\&quot;Ravi\&quot; /&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;index.tsx&quot;}">Open in playground</button></p>
+<h3 id="ts-2">2. Typed state and events</h3>
+<p>Give <code>useState</code> its type in angle brackets when TypeScript cannot guess it (an empty list, or a value that starts as <code>null</code>). Event handlers use types such as <code>ChangeEvent&lt;HTMLInputElement&gt;</code>.</p>
+<p class="lbl">App.tsx</p>
+<pre class="ex"><code>import { useState } from &#x27;react&#x27;;
+import type { ChangeEvent } from &#x27;react&#x27;;
 
-const users = [{ id: 1, name: &#x27;Ada&#x27; }];
-app.get(&#x27;/users&#x27;, (req, res) =&gt; res.json(users));
-app.post(&#x27;/users&#x27;, (req, res) =&gt; {
-  const u = { id: users.length + 1, name: req.body.name };
-  users.push(u);
-  res.status(201).json(u);
-});
+export default function App() {
+  const [names, setNames] = useState&lt;string[]&gt;([]);
+  const [text, setText] = useState(&#x27;&#x27;);
 
-app.listen(3000, async () =&gt; {
-  console.log(&#x27;running self-test...&#x27;);
-  let r = await fetch(&#x27;/users&#x27;);
-  assert.strictEqual(r.status, 200);
-  assert.strictEqual((await r.json()).length, 1);
+  const onChange = (e: ChangeEvent&lt;HTMLInputElement&gt;) =&gt; setText(e.target.value);
+  const add = () =&gt; { if (text) { setNames([...names, text]); setText(&#x27;&#x27;); } };
 
-  r = await fetch(&#x27;/users&#x27;, { method: &#x27;POST&#x27;, headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; }, body: JSON.stringify({ name: &#x27;Alan&#x27; }) });
-  assert.strictEqual(r.status, 201);
-  console.log(&#x27;created:&#x27;, await r.json());
-
-  r = await fetch(&#x27;/nope&#x27;);
-  console.log(&#x27;unknown route -&gt;&#x27;, r.status);
-  console.log(&#x27;all tests passed&#x27;);
-});
+  return (
+    &lt;div className=&quot;app&quot;&gt;
+      &lt;input value={text} onChange={onChange} /&gt;
+      &lt;button onClick={add}&gt;Add&lt;/button&gt;
+      &lt;ul&gt;{names.map((n) =&gt; &lt;li key={n}&gt;{n}&lt;/li&gt;)}&lt;/ul&gt;
+    &lt;/div&gt;
+  );
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst assert = require(&#x27;assert&#x27;);\nconst app = express();\napp.use(express.json());\n\nconst users = [{ id: 1, name: &#x27;Ada&#x27; }];\napp.get(&#x27;/users&#x27;, (req, res) =&gt; res.json(users));\napp.post(&#x27;/users&#x27;, (req, res) =&gt; {\n  const u = { id: users.length + 1, name: req.body.name };\n  users.push(u);\n  res.status(201).json(u);\n});\n\napp.listen(3000, async () =&gt; {\n  console.log(&#x27;running self-test...&#x27;);\n  let r = await fetch(&#x27;/users&#x27;);\n  assert.strictEqual(r.status, 200);\n  assert.strictEqual((await r.json()).length, 1);\n\n  r = await fetch(&#x27;/users&#x27;, { method: &#x27;POST&#x27;, headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; }, body: JSON.stringify({ name: &#x27;Alan&#x27; }) });\n  assert.strictEqual(r.status, 201);\n  console.log(&#x27;created:&#x27;, await r.json());\n\n  r = await fetch(&#x27;/nope&#x27;);\n  console.log(&#x27;unknown route -&gt;&#x27;, r.status);\n  console.log(&#x27;all tests passed&#x27;);\n});\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="tools-2">2. Reading errors and the console</h3>
-<p>When a route throws, the console shows the error with a stack trace, such as <code>at /products/:id (index.js:9:20)</code>, and the Request tab shows the 500 page. Click <b>&#9656; stack</b> in the console to open it. Use <code>console.log</code> / <code>console.table</code> to inspect data, and the <code>&gt;</code> prompt to try expressions in the running server. This project has deliberate bugs: find and fix them.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const app = express();
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.tsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)!).render(&lt;App /&gt;);\n&quot;, &quot;App.tsx&quot;: &quot;import { useState } from &#x27;react&#x27;;\nimport type { ChangeEvent } from &#x27;react&#x27;;\n\nexport default function App() {\n  const [names, setNames] = useState&lt;string[]&gt;([]);\n  const [text, setText] = useState(&#x27;&#x27;);\n\n  const onChange = (e: ChangeEvent&lt;HTMLInputElement&gt;) =&gt; setText(e.target.value);\n  const add = () =&gt; { if (text) { setNames([...names, text]); setText(&#x27;&#x27;); } };\n\n  return (\n    &lt;div className=\&quot;app\&quot;&gt;\n      &lt;input value={text} onChange={onChange} /&gt;\n      &lt;button onClick={add}&gt;Add&lt;/button&gt;\n      &lt;ul&gt;{names.map((n) =&gt; &lt;li key={n}&gt;{n}&lt;/li&gt;)}&lt;/ul&gt;\n    &lt;/div&gt;\n  );\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;index.tsx&quot;}">Open in playground</button></p>
+<h3 id="ts-3">3. Shared types in a .ts file</h3>
+<p>Put types and plain logic in <code>.ts</code> files and import them. <code>import type</code> is removed completely when the code runs. <code>enum</code> and <code>class</code> are real code and stay.</p>
+<p class="lbl">shapes.ts</p>
+<pre class="ex"><code>export interface Shape { name: string; area(): number; }
 
-const products = [{ id: 1, name: &#x27;Pen&#x27; }, { id: 2, name: &#x27;Book&#x27; }];
+export class Circle implements Shape {
+  name = &#x27;circle&#x27;;
+  constructor(private r: number) {}
+  area() { return Math.PI * this.r ** 2; }
+}
 
-app.get(&#x27;/products/:id&#x27;, (req, res) =&gt; {
-  const p = products.find(p =&gt; p.id === req.params.id);     // never matches: &quot;1&quot; !== 1
-  console.log(&#x27;looking for&#x27;, req.params.id, typeof req.params.id, &#x27;-&gt;&#x27;, p);
-  res.json({ name: p.name });
-});
-
-app.post(&#x27;/products&#x27;, (req, res) =&gt; {
-  console.log(&#x27;body is&#x27;, req.body);                          // undefined: no express.json()
-  res.status(201).json(req.body);
-});
-
-app.get(&#x27;/slow&#x27;, (req, res) =&gt; {
-  console.log(&#x27;this handler never replies&#x27;);                 // wait 8 s: the playground answers 504
-});
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+export function total(shapes: Shape[]): number {
+  return shapes.reduce((sum, s) =&gt; sum + s.area(), 0);
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst app = express();\n\nconst products = [{ id: 1, name: &#x27;Pen&#x27; }, { id: 2, name: &#x27;Book&#x27; }];\n\napp.get(&#x27;/products/:id&#x27;, (req, res) =&gt; {\n  const p = products.find(p =&gt; p.id === req.params.id);     // never matches: \&quot;1\&quot; !== 1\n  console.log(&#x27;looking for&#x27;, req.params.id, typeof req.params.id, &#x27;-&gt;&#x27;, p);\n  res.json({ name: p.name });\n});\n\napp.post(&#x27;/products&#x27;, (req, res) =&gt; {\n  console.log(&#x27;body is&#x27;, req.body);                          // undefined: no express.json()\n  res.status(201).json(req.body);\n});\n\napp.get(&#x27;/slow&#x27;, (req, res) =&gt; {\n  console.log(&#x27;this handler never replies&#x27;);                 // wait 8 s: the playground answers 504\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
-<h3 id="tools-3">3. Cookies, headers and CORS</h3>
-<p><code>res.cookie()</code> sets a cookie, and the <code>cookie-parser</code> middleware reads them into <code>req.cookies</code> (in the Request tab add a header <code>Cookie: visits=3</code> to simulate a browser). <code>cors()</code> adds the headers that let a web page from another site call your API. <code>morgan("dev")</code> logs every request.</p>
-<p class="lbl">index.js</p>
-<pre class="ex"><code>const express = require(&#x27;express&#x27;);
-const cors = require(&#x27;cors&#x27;);
-const morgan = require(&#x27;morgan&#x27;);
-const cookieParser = require(&#x27;cookie-parser&#x27;);
+<p class="lbl">App.tsx</p>
+<pre class="ex"><code>import { Circle, total } from &#x27;./shapes&#x27;;
+import type { Shape } from &#x27;./shapes&#x27;;
 
-const app = express();
-app.use(morgan(&#x27;dev&#x27;));          // logs: GET / 200 2.1 ms - 24
-app.use(cors());                 // Access-Control-Allow-Origin: *
-app.use(cookieParser());
+const shapes: Shape[] = [new Circle(1), new Circle(2)];
 
-app.get(&#x27;/&#x27;, (req, res) =&gt; {
-  const visits = Number(req.cookies.visits || 0) + 1;
-  res.cookie(&#x27;visits&#x27;, visits, { httpOnly: true, maxAge: 60000 });
-  res.json({ visits, cookiesReceived: req.cookies });
-});
-
-app.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));
+export default function App() {
+  return &lt;div className=&quot;app&quot;&gt;&lt;h1&gt;Total area: {total(shapes).toFixed(2)}&lt;/h1&gt;&lt;/div&gt;;
+}
 </code></pre>
-<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.js&quot;: &quot;const express = require(&#x27;express&#x27;);\nconst cors = require(&#x27;cors&#x27;);\nconst morgan = require(&#x27;morgan&#x27;);\nconst cookieParser = require(&#x27;cookie-parser&#x27;);\n\nconst app = express();\napp.use(morgan(&#x27;dev&#x27;));          // logs: GET / 200 2.1 ms - 24\napp.use(cors());                 // Access-Control-Allow-Origin: *\napp.use(cookieParser());\n\napp.get(&#x27;/&#x27;, (req, res) =&gt; {\n  const visits = Number(req.cookies.visits || 0) + 1;\n  res.cookie(&#x27;visits&#x27;, visits, { httpOnly: true, maxAge: 60000 });\n  res.json({ visits, cookiesReceived: req.cookies });\n});\n\napp.listen(3000, () =&gt; console.log(&#x27;Listening on http://localhost:3000&#x27;));\n&quot;}, &quot;active&quot;: &quot;index.js&quot;}">Open in playground</button></p>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.tsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)!).render(&lt;App /&gt;);\n&quot;, &quot;shapes.ts&quot;: &quot;export interface Shape { name: string; area(): number; }\n\nexport class Circle implements Shape {\n  name = &#x27;circle&#x27;;\n  constructor(private r: number) {}\n  area() { return Math.PI * this.r ** 2; }\n}\n\nexport function total(shapes: Shape[]): number {\n  return shapes.reduce((sum, s) =&gt; sum + s.area(), 0);\n}\n&quot;, &quot;App.tsx&quot;: &quot;import { Circle, total } from &#x27;./shapes&#x27;;\nimport type { Shape } from &#x27;./shapes&#x27;;\n\nconst shapes: Shape[] = [new Circle(1), new Circle(2)];\n\nexport default function App() {\n  return &lt;div className=\&quot;app\&quot;&gt;&lt;h1&gt;Total area: {total(shapes).toFixed(2)}&lt;/h1&gt;&lt;/div&gt;;\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;index.tsx&quot;}">Open in playground</button></p>
+<h3 id="ts-4">4. Errors point to your TypeScript lines</h3>
+<p>A syntax error shows the line and column in your <code>.ts</code> or <code>.tsx</code> file. Run this: the console reports the problem on line 2 and the editor jumps there.</p>
+<p class="lbl">App.tsx</p>
+<pre class="ex"><code>export default function App() {
+  const n: number = ;
+  return &lt;div className=&quot;app&quot;&gt;{n}&lt;/div&gt;;
+}
+</code></pre>
+<p><button class="small try" data-d="{&quot;files&quot;: {&quot;index.tsx&quot;: &quot;import { createRoot } from &#x27;react-dom/client&#x27;;\nimport App from &#x27;./App&#x27;;\nimport &#x27;./style.css&#x27;;\n\ncreateRoot(document.getElementById(&#x27;root&#x27;)!).render(&lt;App /&gt;);\n&quot;, &quot;App.tsx&quot;: &quot;export default function App() {\n  const n: number = ;\n  return &lt;div className=\&quot;app\&quot;&gt;{n}&lt;/div&gt;;\n}\n&quot;, &quot;style.css&quot;: &quot;body { font-family: system-ui, sans-serif; background: #f3f4f6; margin: 0; }\n.app { max-width: 420px; margin: 32px auto; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.12); }\nh1 { margin-top: 0; font-size: 22px; }\nbutton { font: inherit; padding: 6px 14px; border: 0; border-radius: 8px; background: #2563eb; color: white; cursor: pointer; }\nbutton:hover { background: #1d4ed8; }\ninput { font: inherit; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 8px; }\n&quot;}, &quot;active&quot;: &quot;index.tsx&quot;}">Open in playground</button></p>
 
 <h2 id="next">Where next</h2>
 <ul>
-<li>Change a route, press <b>Run</b> and send the request again. Each Run starts a fresh server.</li>
-<li>The official docs at <a href="https://expressjs.com" target="_blank" rel="noopener">expressjs.com</a> describe everything that is shared with real Express.</li>
-<li>To run your code for real, install Node.js, run <code>npm install express</code> and save your files; most code here works unchanged (see the limits above).</li>
+<li>Change one thing at a time and run again. Small experiments teach faster than reading.</li>
+<li>The official guide at <a href="https://react.dev/learn" target="_blank" rel="noopener">react.dev/learn</a> covers everything used here in more depth.</li>
+<li>Use <b>Download project</b> (a .zip) to keep your work; the browser tab only remembers it until the tab closes.</li>
 </ul>
 </main>
 <script>
 document.addEventListener('click',function(e){
   var b=e.target.closest('.try');if(!b)return;
-  try{sessionStorage.setItem('ex-pending',b.dataset.d)}catch(x){}
+  try{sessionStorage.setItem('rx-pending',b.dataset.d)}catch(x){}
   location.href='index.html';
 });
 </script>

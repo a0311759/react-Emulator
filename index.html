@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Express Playground</title>
+<title>React Playground</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script id="ep-theme">(function(){var r=document.documentElement,t=null;try{t=sessionStorage.getItem('ui-theme')}catch(e){}
@@ -10,10 +10,10 @@ b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark
 </head>
 <body class="app">
 <header class="top">
-  <h1>Express Playground</h1>
+  <h1>React Playground</h1>
   <nav><a href="documentation.html">View documentation</a></nav>
   <select id="ex" aria-label="Example projects"></select>
-  <label class="btn" for="open">Open file</label><input type="file" id="open" accept=".js,.json,text/*" multiple hidden>
+  <label class="btn" for="open">Open file</label><input type="file" id="open" accept=".tsx,.ts,.jsx,.js,.css,.json,text/*" multiple hidden>
   <button id="dl-c" title="Download the file in the editor">Download file</button>
   <button id="dl-all" title="Download every file as a .zip">Download project</button>
   <button id="theme" title="Toggle dark / light theme" aria-label="Toggle theme">&#127769;</button>
@@ -25,25 +25,18 @@ b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='dark
     <button id="wrap" class="small" aria-pressed="false" title="Toggle word wrap (Alt+Z)">Wrap: off</button></div>
     <div class="editor"><pre id="hl" aria-hidden="true"><code id="hlc"></code></pre>
     <textarea id="code" class="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Code editor"></textarea></div></section>
-  <section class="pane"><div class="bar cbar"><div class="tabs" role="tablist" style="margin:-7px 0 -7px -4px;flex:none"><button class="tab" id="tcon" role="tab" aria-selected="true">Console</button><button class="tab" id="treq" role="tab" aria-selected="false">Request</button></div>
-    <span class="cc" id="conctl"><select id="lvl" class="small" aria-label="Filter by level"><option value="all">All</option><option value="error">Errors</option><option value="warn">Warnings</option><option value="info">Info</option><option value="log">Logs</option></select>
+  <section class="pane"><div class="bar cbar"><span>Console</span>
+    <select id="lvl" class="small" aria-label="Filter by level"><option value="all">All</option><option value="error">Errors</option><option value="warn">Warnings</option><option value="info">Info</option><option value="log">Logs</option></select>
     <input id="flt" type="search" placeholder="Filter text" aria-label="Filter text" autocomplete="off">
     <label class="pl"><input type="checkbox" id="keep"> Keep</label>
     <span id="cnt"></span>
     <button id="stop" class="small" title="Stop the running page">Stop</button>
-    <button id="clear" class="small" title="Clear console">Clear</button></span></div>
-    <div class="pp" id="pcon"><div id="out" aria-live="polite"></div>
-    <div id="repl"><span>&gt;</span><input id="cmd" placeholder="Type JavaScript and press Enter" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Console command"></div></div>
-    <div class="pp" id="preq" hidden>
-      <div id="sstat" style="padding:6px 10px 0;font-size:12px;color:var(--mute)"></div>
-      <div class="rq"><select id="rm" aria-label="Method"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option><option>HEAD</option><option>OPTIONS</option></select><input id="ru" value="/" aria-label="Path or URL" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="run" id="rs">Send</button></div>
-      <details id="rh"><summary>Headers &amp; body</summary><textarea id="rhd2" rows="2" placeholder="Header-Name: value   (one per line)" spellcheck="false"></textarea><textarea id="rb" rows="3" placeholder='Request body, for example {"name": "Ada"}' spellcheck="false"></textarea></details>
-      <div id="rroutes"></div>
-      <div id="rstat"></div>
-      <details id="rhd"><summary>Response headers</summary><div id="rhdrs"></div></details>
-      <pre id="rbody"></pre>
-    </div></section>
+    <button id="clear" class="small" title="Clear console">Clear</button></div>
+    <div id="out" aria-live="polite"></div>
+    <div id="repl"><span>&gt;</span><input id="cmd" placeholder="Type JavaScript and press Enter" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Console command"></div></section>
 </main>
+<div id="run-overlay" role="dialog" aria-label="Preview"><button id="close-run" title="Close preview (Esc)">&#10005; Close</button>
+<iframe id="frame" title="Preview" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock allow-downloads"></iframe></div>
 <style id="ep-css">
 /* ---- editor extras: line numbers, word wrap, auto-complete (all in this page, no changes to app.js) ---- */
 .editor{--gd:2;--gw:calc(var(--gd) * 1ch + 24px);--sb:0px}
@@ -100,7 +93,7 @@ header.top nav{margin-right:auto}
 #repl{flex:none;display:flex;gap:6px;align-items:center;padding:0 10px;border-top:1px solid var(--line);background:#111418;color:#79c0ff;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 #cmd{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#e6e8eb;font:inherit;padding:5px 0}
 
-.tabs{margin:-7px 0 -7px -4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.tabs::-webkit-scrollbar{display:none}
+.tabs{margin:-7px 0 -7px -4px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--mute) transparent;flex-wrap:nowrap;scroll-behavior:smooth}.tabs::-webkit-scrollbar{height:5px}.tabs::-webkit-scrollbar-thumb{background:var(--mute);border-radius:3px}
 .tab{white-space:nowrap;flex:none}
 .bar .ib{padding:0 7px;font-size:13px;line-height:20px;flex:none}
 .pp{flex:1;min-height:0;display:flex;flex-direction:column}.pp[hidden]{display:none}
@@ -114,7 +107,15 @@ header.top nav{margin-right:auto}
 .s2{color:#1a7f37}.s3{color:#9a6700}.s4,.s5{color:#cf222e}
 #rbody{margin:4px 10px 0;padding:8px;background:#111418;color:#e6e8eb;border-radius:6px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:none}
 #rhdrs{margin:0 10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);white-space:pre-wrap}
-</style>
+</style><style>.pane:first-child>.bar:first-child{flex-wrap:wrap;row-gap:2px}.pane:first-child .tabs{flex:1 1 100%;overflow:visible;flex-wrap:wrap;margin:-7px 0 0 -4px}.pane:first-child .tab{border-bottom-width:2px}.pane:first-child>.bar:first-child .ib{margin-top:2px}.pane:first-child>.bar:first-child #wrap{margin-left:auto}</style>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><div class="dbox"><h2 id="dlg-t"></h2><p id="dlg-m"></p><input id="dlg-i" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="File name"><div id="dlg-e" role="alert"></div><div class="dbtn"><button id="dlg-no" type="button">Cancel</button><button id="dlg-ok" type="button" class="pri">OK</button></div></div></div>
+<style>#dlg{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px}#dlg.on{display:flex}
+.dbox{background:var(--bg,#fff);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:100%;max-width:380px;padding:18px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.dbox h2{margin:0 0 6px;font-size:16px}.dbox p{margin:0 0 12px;font-size:13px;color:var(--mute)}.dbox p[hidden],.dbox input[hidden],.dbox button[hidden]{display:none}
+.dbox input{width:100%;box-sizing:border-box;padding:9px 10px;font:14px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink)}.dbox input:focus{outline:2px solid var(--acc);outline-offset:0}
+#dlg-e{min-height:18px;margin-top:6px;font-size:12px;color:#d1242f}.dbtn{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.dbtn button{padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--ink);font-size:13px;cursor:pointer}.dbtn .pri{background:var(--acc);border-color:var(--acc);color:#fff}.dbtn .danger{background:#d1242f;border-color:#d1242f;color:#fff}</style>
+
 <script>window.EPLANG={kw:[],lib:[],mem:[],snip:{},colon:false};</script>
 <script id="ep-js">
 // ---- editor extras: line numbers, word wrap toggle, auto-close pairs, auto-complete ----
@@ -317,7 +318,8 @@ header.top nav{margin-right:auto}
 })();
 
 </script>
-<script src="express.js"></script>
+<script src="react.js"></script>
+<script src="ts.js"></script>
 <script src="acorn.js"></script>
 <script src="tx.js"></script>
 <script src="app.js"></script>
